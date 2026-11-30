@@ -215,14 +215,11 @@ export const gift: GiftContent = {
     next: "Click me",
   },
   gallery: {
-    title: "REPLACE_WITH_A_TITLE",
-    words: ["REPLACE_WITH_A_WORD", "REPLACE_WITH_A_WORD"],
+    title: "Us",
+    words: ["You and me."],
     shots: [
-      { image: "", alt: "Photo one", label: "REPLACE_WITH_A_LABEL" },
-      { image: "", alt: "Photo two", label: "REPLACE_WITH_A_LABEL" },
-      { image: "", alt: "Photo three", label: "REPLACE_WITH_A_LABEL" },
-      { image: "", alt: "Photo four", label: "REPLACE_WITH_A_LABEL" },
-      { image: "", alt: "Photo five", label: "REPLACE_WITH_A_LABEL" },
+      { image: "/images/us-night.jpg", alt: "The two of us at night", label: "" },
+      { image: "/images/us-day.jpg", alt: "The two of us", label: "" },
     ],
     next: "Click me",
   },

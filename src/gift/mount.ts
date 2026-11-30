@@ -15,8 +15,8 @@ type Screen =
 
 const order: Screen["name"][] = [
   "birthday",
-  "letter",
   "gallery",
+  "letter",
   "question",
   "hug",
   "finale",
@@ -112,6 +112,7 @@ function picture(slot: PhotoSlot, missing: string, className: string): HTMLEleme
     img.alt = slot.alt;
     img.addEventListener("error", showMissing);
     img.src = slot.image;
+    visual.style.setProperty("--photo", `url("${slot.image}")`);
     visual.append(img);
   }
 
@@ -381,7 +382,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       words.className = "gallery-words";
       words.textContent = content.gallery.words.join("  ");
       const grid = document.createElement("div");
-      grid.className = "mosaic";
+      grid.className = "pair";
       for (const shot of content.gallery.shots) {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
