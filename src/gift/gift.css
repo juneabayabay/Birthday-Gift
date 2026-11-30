@@ -470,31 +470,40 @@ svg.penguin {
   color: var(--pink);
 }
 
-.screen-gallery {
+.screen-gallery,
+.screen-family {
   justify-content: center;
-  gap: 8px;
+  gap: 14px;
   background-image: none;
 }
 
 .pair {
-  width: min(100%, 680px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 2.4vw, 22px);
+  width: max-content;
+  max-width: 100%;
+  display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 16px);
+}
+
+.pair-mark {
+  color: var(--pink);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1;
+}
+
+.pair .photo-frame {
+  width: max(132px, min(280px, 34vw, calc((100dvh - 290px) * 0.7)));
 }
 
 .pair .photo-visual {
   width: 100%;
-  max-width: 100%;
   height: auto;
-  max-height: min(52dvh, 440px);
   aspect-ratio: 3 / 4;
   clip-path: none;
-  border-radius: 22px;
+  border-radius: 26px;
   border: 1px solid var(--gold);
-  box-shadow: 0 16px 36px rgba(42, 24, 34, 0.14);
+  box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
 }
 
 .pair .photo-visual img {
@@ -509,14 +518,37 @@ svg.penguin {
   font-size: clamp(1.5rem, 3vw, 2.1rem);
 }
 
-.screen-gallery .click-me {
-  position: static;
-  align-self: flex-end;
-  margin-top: 4px;
+.screen-gallery .click-me,
+.screen-family .click-me {
+  position: absolute;
+  right: clamp(12px, 3vw, 28px);
+  bottom: clamp(12px, 3vw, 20px);
 }
 
-.gift-card.screen-gallery:has(.click-me) {
-  padding-bottom: 12px;
+.gift-card.screen-gallery:has(.click-me),
+.gift-card.screen-family:has(.click-me) {
+  padding-bottom: 20px;
+}
+
+.family {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 16px);
+}
+
+.family .photo-visual {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  clip-path: none;
+  border-radius: 22px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
+}
+
+.family .photo-visual img {
+  object-fit: cover;
+  object-position: center center;
 }
 
 .mosaic,
@@ -536,8 +568,10 @@ svg.penguin {
 .mosaic .photo-frame:nth-child(4) { grid-column: 2 / 4; }
 .mosaic .photo-frame:nth-child(5) { grid-column: 4 / 6; }
 
-.screen-gallery h1.script {
-  font-size: clamp(2.4rem, 6vw, 4rem);
+.screen-gallery h1.script,
+.screen-family h1.script {
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  line-height: 0.9;
 }
 
 .question-cluster {
@@ -620,10 +654,6 @@ svg.penguin {
   .penguin-note p {
     font-size: 1.05rem;
   }
-
-  .pair .photo-visual {
-    max-height: min(28dvh, 200px);
-  }
 }
 
 @media (max-width: 720px) {
@@ -682,8 +712,25 @@ svg.penguin {
 
   .screen-letter,
   .screen-gallery,
+  .screen-family,
   .screen-question {
     overflow: auto;
+  }
+
+  .family {
+    grid-template-columns: 1fr;
+    width: min(100%, 420px);
+  }
+
+  .family .photo-frame {
+    width: min(100%, calc(20dvh * 4 / 3));
+    justify-self: center;
+  }
+
+  .screen-family .click-me {
+    position: static;
+    align-self: flex-end;
+    margin-top: 4px;
   }
 }
 

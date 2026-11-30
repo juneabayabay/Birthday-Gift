@@ -82,6 +82,12 @@ export type GiftContent = {
     shots: PhotoSlot[];
     next: string;
   };
+  family: {
+    title: string;
+    words: string[];
+    shots: PhotoSlot[];
+    next: string;
+  };
   question: {
     title: string;
     date: string;
@@ -223,6 +229,16 @@ export const gift: GiftContent = {
     ],
     next: "Click me",
   },
+  family: {
+    title: "Family",
+    words: ["The people who love you."],
+    shots: [
+      { image: "/images/family-couch.jpg", alt: "Her family on the couch", label: "" },
+      { image: "/images/family-table.jpg", alt: "Her family together", label: "" },
+      { image: "/images/family-three.jpg", alt: "Her family at home", label: "" },
+    ],
+    next: "Click me",
+  },
   question: {
     title: "Will you be mine?",
     date: "REPLACE_WITH_A_DATE",
@@ -237,7 +253,7 @@ export const gift: GiftContent = {
   },
   hug: {
     title: "Virtual hug for ya!",
-    line: "REPLACE_WITH_A_LINE",
+    line: "This hug is for you.",
     next: "Click me",
   },
   finale: {

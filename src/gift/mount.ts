@@ -9,6 +9,7 @@ type Screen =
   | { name: "birthday" }
   | { name: "letter" }
   | { name: "gallery" }
+  | { name: "family" }
   | { name: "question" }
   | { name: "hug" }
   | { name: "finale" };
@@ -16,8 +17,7 @@ type Screen =
 const order: Screen["name"][] = [
   "birthday",
   "gallery",
-  "letter",
-  "question",
+  "family",
   "hug",
   "finale",
 ];
@@ -383,10 +383,30 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       words.textContent = content.gallery.words.join("  ");
       const grid = document.createElement("div");
       grid.className = "pair";
-      for (const shot of content.gallery.shots) {
+      content.gallery.shots.forEach((shot, index) => {
+        if (index > 0) {
+          const mark = document.createElement("span");
+          mark.className = "pair-mark";
+          mark.setAttribute("aria-hidden", "true");
+          mark.textContent = "♥";
+          grid.append(mark);
+        }
+        grid.append(picture(shot, content.missingPhoto, "heart"));
+      });
+      card.append(words, grid, clickMe(content.gallery.next, () => advance("gallery")));
+    }
+
+    if (screen.name === "family") {
+      card.append(heading(content.family.title, "script"));
+      const words = document.createElement("p");
+      words.className = "gallery-words";
+      words.textContent = content.family.words.join("  ");
+      const grid = document.createElement("div");
+      grid.className = "family";
+      for (const shot of content.family.shots) {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
-      card.append(words, grid, clickMe(content.gallery.next, () => advance("gallery")));
+      card.append(words, grid, clickMe(content.family.next, () => advance("family")));
     }
 
     if (screen.name === "question") {
