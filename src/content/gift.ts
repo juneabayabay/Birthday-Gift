@@ -34,6 +34,7 @@ export type GiftTheme = {
 export type GiftContent = {
   pageTitle: string;
   missingPhoto: string;
+  backLabel: string;
   theme: GiftTheme;
   gate: {
     title: string;
@@ -90,8 +91,9 @@ export type GiftContent = {
 export const gift: GiftContent = {
   pageTitle: "Happy birthday",
   missingPhoto: "Add a photo",
+  backLabel: "Back",
   theme: {
-    page: "#141218",
+    page: "#f6d5e4",
     card: "#fffdfb",
     ink: "#2b241f",
     muted: "#a15b6b",

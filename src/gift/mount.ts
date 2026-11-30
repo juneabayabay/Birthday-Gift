@@ -143,9 +143,20 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
   let pose = 0;
   let screen: Screen = { name: "gate" };
+  const history: Screen[] = [];
 
   const go = (next: Screen) => {
+    history.push(screen);
     screen = next;
+    draw();
+  };
+
+  const back = () => {
+    const previous = history.pop();
+    if (!previous) {
+      return;
+    }
+    screen = previous;
     draw();
   };
 
@@ -160,6 +171,15 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
   const draw = () => {
     const card = document.createElement("article");
     card.className = `gift-card screen-${screen.name}`;
+
+    if (screen.name !== "gate" && history.length > 0) {
+      const backButton = document.createElement("button");
+      backButton.type = "button";
+      backButton.className = "back";
+      backButton.textContent = content.backLabel;
+      backButton.addEventListener("click", back);
+      card.append(backButton);
+    }
 
     if (screen.name === "gate") {
       const mood = content.gate.moods[pose % content.gate.moods.length] ?? "blush";
