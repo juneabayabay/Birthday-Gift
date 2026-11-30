@@ -164,8 +164,19 @@ svg.penguin {
   animation: penguin-sway 4s ease-in-out infinite;
 }
 
-.art-slot img.penguin {
+.art-slot img.penguin,
+.art-slot video.penguin {
   mask-image: radial-gradient(ellipse 72% 74% at 50% 46%, #000 58%, transparent 80%);
+}
+
+.mood-heart {
+  position: absolute;
+  z-index: 2;
+  color: var(--pink);
+  font-size: 1.15rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: heart-rise 3.4s ease-in-out infinite;
 }
 
 .art-slot.is-happy .penguin {
@@ -206,7 +217,8 @@ svg.penguin {
 }
 
 .art-slot svg,
-.art-slot img {
+.art-slot img,
+.art-slot video {
   display: block;
   width: 100%;
   height: auto;
@@ -609,6 +621,7 @@ svg.penguin {
   .penguin,
   .penguin-eyes,
   .float-heart,
+  .mood-heart,
   .art-slot:has(.penguin)::after,
   .tap-heart {
     animation: none;

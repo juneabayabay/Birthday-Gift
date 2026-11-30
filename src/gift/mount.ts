@@ -121,18 +121,69 @@ function picture(slot: PhotoSlot, missing: string, className: string): HTMLEleme
   return frame;
 }
 
-function penguinView(src: string, alt: string, mood: PenguinMood): HTMLElement {
+function penguinView(
+  src: string,
+  alt: string,
+  mood: PenguinMood,
+  clip?: string,
+): HTMLElement {
   const slot = document.createElement("div");
   slot.className = "art-slot";
-  const img = document.createElement("img");
-  img.className = "penguin";
-  img.alt = alt;
-  img.addEventListener("error", () => {
-    img.remove();
-    slot.insertAdjacentHTML("beforeend", penguinMarkup(mood));
-  });
-  img.src = src;
-  slot.append(img);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const still = () => {
+    const img = document.createElement("img");
+    img.className = "penguin";
+    img.alt = alt;
+    img.addEventListener("error", () => {
+      img.remove();
+      slot.insertAdjacentHTML("beforeend", penguinMarkup(mood));
+    });
+    img.src = src;
+    slot.append(img);
+  };
+
+  if (clip && !reduceMotion) {
+    const video = document.createElement("video");
+    video.className = "penguin";
+    video.poster = src;
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("aria-label", alt);
+    video.addEventListener("error", () => {
+      video.remove();
+      still();
+    });
+    video.src = clip;
+    slot.append(video);
+    void video.play().catch(() => {
+      video.remove();
+      still();
+    });
+  } else {
+    still();
+  }
+
+  if (mood === "blush" || mood === "party") {
+    const spots = [
+      { left: "10%", top: "18%", delay: "0s" },
+      { left: "78%", top: "24%", delay: "1.1s" },
+      { left: "84%", top: "48%", delay: "2s" },
+    ];
+    for (const spot of spots) {
+      const heart = document.createElement("span");
+      heart.className = "mood-heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = "♥";
+      heart.style.left = spot.left;
+      heart.style.top = spot.top;
+      heart.style.animationDelay = spot.delay;
+      slot.append(heart);
+    }
+  }
+
   return slot;
 }
 
@@ -206,7 +257,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     if (screen.name === "reject") {
       card.append(
         heading(content.reject.title),
-        penguinView(content.portraits[content.reject.mood], "Penguin", content.reject.mood),
+        penguinView(content.portraits[content.reject.mood], "Penguin", content.reject.mood, content.clips[content.reject.mood]),
       );
       const row = document.createElement("div");
       row.className = "button-row";

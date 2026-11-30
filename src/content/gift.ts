@@ -36,6 +36,7 @@ export type GiftContent = {
   missingPhoto: string;
   backLabel: string;
   portraits: Record<PenguinMood, string>;
+  clips: Partial<Record<PenguinMood, string>>;
   theme: GiftTheme;
   gate: {
     title: string;
@@ -99,6 +100,9 @@ export const gift: GiftContent = {
     annoyed: "/images/penguin-no.jpg",
     gift: "/images/penguin-gift-a.jpg",
     party: "/images/penguin-party.jpg",
+  },
+  clips: {
+    annoyed: "/images/penguin-cry.mp4",
   },
   theme: {
     page: "#f6d5e4",
