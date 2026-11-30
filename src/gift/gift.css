@@ -130,7 +130,62 @@ figcaption {
 }
 
 .art-slot {
-  width: min(280px, 78%, 42dvh);
+  position: relative;
+  width: min(300px, 82%, 46dvh);
+}
+
+.art-slot:has(.penguin) {
+  cursor: pointer;
+}
+
+.art-slot:has(.penguin)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  z-index: 0;
+  width: 42%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(176, 104, 132, 0.38), transparent 72%);
+  transform: translateX(-50%);
+  animation: shadow-breathe 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.penguin {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 78%;
+  animation: penguin-sway 4s ease-in-out infinite;
+}
+
+.art-slot.is-happy .penguin {
+  animation: penguin-hop 0.6s ease;
+}
+
+.penguin-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: penguin-blink 5.2s linear infinite;
+}
+
+.float-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heart-rise 3.4s ease-in-out infinite;
+}
+
+.tap-heart {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  z-index: 2;
+  color: var(--pink);
+  font-size: 1.7rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: tap-heart 0.9s ease-out forwards;
 }
 
 .choice .art-slot {
@@ -456,9 +511,88 @@ figcaption {
   }
 }
 
+@keyframes penguin-sway {
+  0%,
+  100% {
+    transform: perspective(520px) translateY(0) rotateY(-8deg) rotateZ(-1.5deg);
+  }
+  50% {
+    transform: perspective(520px) translateY(-10px) rotateY(8deg) rotateZ(1.5deg);
+  }
+}
+
+@keyframes penguin-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(-22px) scale(0.94, 1.08) rotate(-4deg);
+  }
+  68% {
+    transform: translateY(2px) scale(1.06, 0.92) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes penguin-blink {
+  0%,
+  86%,
+  100% {
+    transform: scaleY(1);
+  }
+  90%,
+  93% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes heart-rise {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-26px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes shadow-breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.78);
+    opacity: 0.4;
+  }
+}
+
+@keyframes tap-heart {
+  to {
+    transform: translate(-50%, -52px) scale(1.35);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .choice,
-  .pill {
-    transition: none;
+  .pill,
+  .penguin,
+  .penguin-eyes,
+  .float-heart,
+  .art-slot:has(.penguin)::after,
+  .tap-heart {
+    animation: none;
+  }
+
+  .float-heart {
+    opacity: 0.9;
   }
 }

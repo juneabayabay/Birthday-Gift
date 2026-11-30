@@ -327,9 +327,33 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     root.replaceChildren(clipDefs(), card);
-    const focusTarget = card.querySelector<HTMLElement>("h1, .note-line");
-    focusTarget?.focus();
+    armPenguins(card);
   };
+
+function armPenguins(card: HTMLElement): void {
+  card.querySelectorAll<HTMLElement>(".art-slot").forEach((slot) => {
+    const penguin = slot.querySelector(".penguin");
+    if (!penguin) {
+      return;
+    }
+    penguin.addEventListener("animationend", (event) => {
+      if (event.animationName === "penguin-hop") {
+        slot.classList.remove("is-happy");
+      }
+    });
+    slot.addEventListener("pointerdown", () => {
+      slot.classList.remove("is-happy");
+      void slot.offsetWidth;
+      slot.classList.add("is-happy");
+      const heart = document.createElement("span");
+      heart.className = "tap-heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = "♥";
+      slot.append(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    });
+  });
+}
 
   draw();
 }
