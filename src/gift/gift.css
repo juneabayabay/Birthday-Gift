@@ -230,7 +230,22 @@ svg.penguin {
 }
 
 .penguin-note .photo-frame.heart {
-  width: min(180px, 42vw, 32dvh);
+  width: min(260px, 62vw, 42dvh);
+}
+
+.penguin-note .photo-visual {
+  position: relative;
+}
+
+.penguin-note .photo-visual img {
+  position: absolute;
+  width: 128%;
+  height: auto;
+  max-width: none;
+  left: 54%;
+  top: -52%;
+  transform: translateX(-50%) rotate(-14deg);
+  object-fit: fill;
 }
 
 .penguin-note .art-slot {
