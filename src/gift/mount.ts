@@ -28,10 +28,13 @@ function applyGiftTheme(theme: GiftContent["theme"]): void {
     root.style.setProperty(name, value);
   };
   set("--page", theme.page);
+  set("--glow", theme.glow);
   set("--card", theme.card);
+  set("--gold", theme.gold);
   set("--ink", theme.ink);
   set("--muted", theme.muted);
   set("--accent", theme.accent);
+  set("--accent-deep", theme.accentDeep);
   set("--accent-ink", theme.accentInk);
   set("--pink", theme.pink);
   set("--pink-soft", theme.pinkSoft);

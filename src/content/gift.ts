@@ -16,10 +16,13 @@ export type PenguinChoice = {
 
 export type GiftTheme = {
   page: string;
+  glow: string;
   card: string;
+  gold: string;
   ink: string;
   muted: string;
   accent: string;
+  accentDeep: string;
   accentInk: string;
   pink: string;
   pinkSoft: string;
@@ -105,17 +108,20 @@ export const gift: GiftContent = {
     annoyed: "/images/penguin-cry.mp4",
   },
   theme: {
-    page: "#f6d5e4",
-    card: "#fffdfb",
+    page: "#2a1822",
+    glow: "#c47b8a",
+    card: "#fff8f4",
+    gold: "#e6c9a2",
     ink: "#2b241f",
-    muted: "#a15b6b",
-    accent: "#ff5d3a",
+    muted: "#8d4d5e",
+    accent: "#d4534a",
+    accentDeep: "#a33b34",
     accentInk: "#fffaf8",
-    pink: "#ef5d8b",
-    pinkSoft: "#ffe4ee",
-    fallback: "#fde7ef",
-    finaleInk: "#f0b39a",
-    finaleBar: "#ff7a3c",
+    pink: "#a84868",
+    pinkSoft: "#f8e7ec",
+    fallback: "#f6e4ea",
+    finaleInk: "#e7b5a4",
+    finaleBar: "#c47b8a",
     fontDisplay: '"Caveat", "Segoe Script", cursive',
     fontBody: '"Nunito", "Segoe UI", sans-serif',
     cardRadiusPx: 28,
