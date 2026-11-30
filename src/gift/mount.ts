@@ -297,12 +297,39 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     if (screen.name === "note") {
-      const line = document.createElement("p");
-      line.className = "note-line";
-      line.textContent = screen.choice.line;
-      line.tabIndex = -1;
-      card.append(penguinFigure(screen.choice, content.portraits), line);
-      card.append(clickMe(content.noteNext, () => go({ name: "birthday" })));
+      const note = document.createElement("div");
+      note.className = "penguin-note";
+      if (screen.choice.photo) {
+        note.append(picture(screen.choice.photo, content.missingPhoto, "heart"));
+      } else {
+        note.append(penguinFigure(screen.choice, content.portraits));
+      }
+      if (screen.choice.title) {
+        note.append(heading(screen.choice.title, "pink"));
+      }
+      for (const text of screen.choice.lines) {
+        const line = document.createElement("p");
+        line.textContent = text;
+        note.append(line);
+      }
+      if (screen.choice.verse) {
+        const verse = document.createElement("p");
+        verse.className = "verse";
+        verse.textContent = screen.choice.verse;
+        note.append(verse);
+      }
+      if (screen.choice.reference) {
+        const reference = document.createElement("p");
+        reference.className = "reference";
+        reference.textContent = screen.choice.reference;
+        note.append(reference);
+      }
+      if (screen.choice.closing) {
+        const closing = document.createElement("p");
+        closing.textContent = screen.choice.closing;
+        note.append(closing);
+      }
+      card.append(note, clickMe(content.noteNext, () => go({ name: "birthday" })));
     }
 
     if (screen.name === "birthday") {

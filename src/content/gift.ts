@@ -10,8 +10,13 @@ export type PenguinChoice = {
   id: string;
   image: string;
   alt: string;
-  line: string;
   mood: PenguinMood;
+  title: string;
+  photo: PhotoSlot | null;
+  lines: string[];
+  verse: string;
+  reference: string;
+  closing: string;
 };
 
 export type GiftTheme = {
@@ -145,22 +150,52 @@ export const gift: GiftContent = {
         id: "one",
         image: "/images/penguin-gift-a.jpg",
         alt: "First penguin",
-        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",
+        title: "",
+        photo: {
+          image: "/images/her.jpg",
+          alt: "Her photo",
+          label: "",
+        },
+        lines: [
+          "I love this face.",
+          "Happy birthday. Thank You, God, that I can love you.",
+        ],
+        verse: "",
+        reference: "",
+        closing: "",
       },
       {
         id: "two",
         image: "/images/penguin-gift-b.jpg",
         alt: "Second penguin",
-        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",
+        title: "Happy birthday",
+        photo: null,
+        lines: [
+          "I want this year to be kind to you.",
+          "Laugh more. Worry less.",
+          "I am here with you.",
+          "I love you.",
+        ],
+        verse: "",
+        reference: "",
+        closing: "",
       },
       {
         id: "three",
         image: "/images/penguin-gift-c.jpg",
         alt: "Third penguin",
-        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",
+        title: "Children of God",
+        photo: null,
+        lines: [
+          "You are God's child.",
+          "I am God's child too.",
+        ],
+        verse: "See what great love the Father has given us. We are called children of God.",
+        reference: "1 John 3:1",
+        closing: "Today, we can rest in that.",
       },
     ],
   },
