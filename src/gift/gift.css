@@ -138,7 +138,7 @@ figcaption {
   cursor: pointer;
 }
 
-.art-slot:has(.penguin)::after {
+.art-slot:has(svg.penguin)::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -157,7 +157,15 @@ figcaption {
   position: relative;
   z-index: 1;
   transform-origin: 50% 78%;
+  animation: penguin-bob 4s ease-in-out infinite;
+}
+
+svg.penguin {
   animation: penguin-sway 4s ease-in-out infinite;
+}
+
+.art-slot img.penguin {
+  mask-image: radial-gradient(ellipse 72% 74% at 50% 46%, #000 58%, transparent 80%);
 }
 
 .art-slot.is-happy .penguin {
@@ -203,6 +211,10 @@ figcaption {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+.art-slot img.penguin {
+  background: transparent;
 }
 
 .button-row,
@@ -511,6 +523,16 @@ figcaption {
   }
 }
 
+@keyframes penguin-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 @keyframes penguin-sway {
   0%,
   100% {
@@ -526,10 +548,10 @@ figcaption {
     transform: translateY(0) scale(1, 1);
   }
   35% {
-    transform: translateY(-22px) scale(0.94, 1.08) rotate(-4deg);
+    transform: translateY(-22px) scale(0.94, 1.08);
   }
   68% {
-    transform: translateY(2px) scale(1.06, 0.92) rotate(3deg);
+    transform: translateY(2px) scale(1.06, 0.92);
   }
   100% {
     transform: translateY(0) scale(1, 1);

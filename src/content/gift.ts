@@ -35,6 +35,7 @@ export type GiftContent = {
   pageTitle: string;
   missingPhoto: string;
   backLabel: string;
+  portraits: Record<PenguinMood, string>;
   theme: GiftTheme;
   gate: {
     title: string;
@@ -92,6 +93,13 @@ export const gift: GiftContent = {
   pageTitle: "Happy birthday",
   missingPhoto: "Add a photo",
   backLabel: "Back",
+  portraits: {
+    blush: "/images/penguin-blush.jpg",
+    shy: "/images/penguin-shy.jpg",
+    annoyed: "/images/penguin-no.jpg",
+    gift: "/images/penguin-gift-a.jpg",
+    party: "/images/penguin-party.jpg",
+  },
   theme: {
     page: "#f6d5e4",
     card: "#fffdfb",
@@ -125,21 +133,21 @@ export const gift: GiftContent = {
     choices: [
       {
         id: "one",
-        image: "",
+        image: "/images/penguin-gift-a.jpg",
         alt: "First penguin",
         line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",
       },
       {
         id: "two",
-        image: "",
+        image: "/images/penguin-gift-b.jpg",
         alt: "Second penguin",
         line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",
       },
       {
         id: "three",
-        image: "",
+        image: "/images/penguin-gift-c.jpg",
         alt: "Third penguin",
         line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
         mood: "gift",

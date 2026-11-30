@@ -121,20 +121,27 @@ function picture(slot: PhotoSlot, missing: string, className: string): HTMLEleme
   return frame;
 }
 
-function penguinFigure(choice: { image: string; alt: string; mood: PenguinMood }): HTMLElement {
-  if (!choice.image) {
-    return artSlot(penguinMarkup(choice.mood));
-  }
+function penguinView(src: string, alt: string, mood: PenguinMood): HTMLElement {
   const slot = document.createElement("div");
   slot.className = "art-slot";
   const img = document.createElement("img");
-  img.alt = choice.alt;
+  img.className = "penguin";
+  img.alt = alt;
   img.addEventListener("error", () => {
-    slot.innerHTML = penguinMarkup(choice.mood);
+    img.remove();
+    slot.insertAdjacentHTML("beforeend", penguinMarkup(mood));
   });
-  img.src = choice.image;
+  img.src = src;
   slot.append(img);
   return slot;
+}
+
+function penguinFigure(
+  choice: { image: string; alt: string; mood: PenguinMood },
+  portraits: Record<PenguinMood, string>,
+): HTMLElement {
+  const src = choice.image || portraits[choice.mood];
+  return penguinView(src, choice.alt, choice.mood);
 }
 
 export function mountGift(root: HTMLElement, content: GiftContent): void {
@@ -185,7 +192,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const mood = content.gate.moods[pose % content.gate.moods.length] ?? "blush";
       card.append(
         heading(content.gate.title),
-        artSlot(penguinMarkup(mood)),
+        penguinView(content.portraits[mood], "Penguin", mood),
       );
       const row = document.createElement("div");
       row.className = "button-row";
@@ -199,7 +206,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     if (screen.name === "reject") {
       card.append(
         heading(content.reject.title),
-        artSlot(penguinMarkup(content.reject.mood)),
+        penguinView(content.portraits[content.reject.mood], "Penguin", content.reject.mood),
       );
       const row = document.createElement("div");
       row.className = "button-row";
@@ -224,7 +231,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice";
-        button.append(penguinFigure(choice));
+        button.append(penguinFigure(choice, content.portraits));
         const name = document.createElement("span");
         name.className = "visually-hidden";
         name.textContent = choice.alt;
@@ -240,7 +247,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       line.className = "note-line";
       line.textContent = screen.choice.line;
       line.tabIndex = -1;
-      card.append(penguinFigure(screen.choice), line);
+      card.append(penguinFigure(screen.choice, content.portraits), line);
       card.append(clickMe(content.noteNext, () => go({ name: "birthday" })));
     }
 
@@ -250,7 +257,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       stage.className = "party-stage";
       const duck = artSlot(duckMarkup());
       duck.classList.add("duck");
-      stage.append(duck, artSlot(penguinMarkup(content.birthday.mood)));
+      stage.append(duck, penguinView(content.portraits[content.birthday.mood], "Penguin", content.birthday.mood));
       card.append(stage);
       const wish = document.createElement("button");
       wish.type = "button";
