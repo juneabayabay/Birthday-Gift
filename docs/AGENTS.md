@@ -6,9 +6,11 @@ Read [SPEC.md](SPEC.md) before writing code. The spec is the scope. This file is
 
 ## App overview
 
-A private birthday film for the maker's partner. She opens one link on her phone, taps Play once, and watches. Each photograph assembles from monospace code pieces, then becomes the real photo. One instrumental plays under the film. A short letter closes it.
+The page she opens is a tap-through birthday gift. She accepts it, picks a penguin, then moves through the pages with Click me. Words and photo paths live in `src/content/gift.ts`. The maker replaces those. The penguins on the page are drawn there until a photo path is set.
 
-The page is unlisted. Search engines are told not to index it. Her name, the captions, and the letter come from config. They are the maker's words.
+The older film (code assembly, soundtrack, sequencer) is still in the repo and is not what `src/main.ts` starts. Do not switch the entry back to the film unless the maker asks.
+
+The page is unlisted. Search engines are told not to index it.
 
 ## Tech stack
 

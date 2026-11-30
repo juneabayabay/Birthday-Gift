@@ -144,6 +144,8 @@ export const siteConfig: SiteConfig = {
     colorGamma: 0.55,
     scatterPx: 0,
     staggerPortion: 0.62,
+    scatterPx: 0,
+    staggerPortion: 0.62,
     rowFadePortion: 0.08,
     photoRevealStart: 0.7,
     glyphFadeStart: 0.82,

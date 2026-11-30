@@ -1,0 +1,315 @@
+import type { GiftContent, PenguinChoice, PenguinMood, PhotoSlot } from "../content/gift";
+import { bearMarkup, duckMarkup, penguinMarkup } from "./art";
+
+type Screen =
+  | { name: "gate" }
+  | { name: "reject" }
+  | { name: "picker" }
+  | { name: "note"; choice: PenguinChoice }
+  | { name: "birthday" }
+  | { name: "letter" }
+  | { name: "gallery" }
+  | { name: "question" }
+  | { name: "hug" }
+  | { name: "finale" };
+
+const order: Screen["name"][] = [
+  "birthday",
+  "letter",
+  "gallery",
+  "question",
+  "hug",
+  "finale",
+];
+
+function applyGiftTheme(theme: GiftContent["theme"]): void {
+  const root = document.documentElement;
+  const set = (name: string, value: string) => {
+    root.style.setProperty(name, value);
+  };
+  set("--page", theme.page);
+  set("--card", theme.card);
+  set("--ink", theme.ink);
+  set("--muted", theme.muted);
+  set("--accent", theme.accent);
+  set("--accent-ink", theme.accentInk);
+  set("--pink", theme.pink);
+  set("--pink-soft", theme.pinkSoft);
+  set("--fallback", theme.fallback);
+  set("--finale-ink", theme.finaleInk);
+  set("--finale-bar", theme.finaleBar);
+  set("--font-display", theme.fontDisplay);
+  set("--font-body", theme.fontBody);
+  set("--card-radius", `${theme.cardRadiusPx}px`);
+}
+
+function clipDefs(): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "clip-defs");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `
+    <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5 0.93 C0.18 0.68 0.02 0.5 0.02 0.32 C0.02 0.16 0.16 0.04 0.32 0.04 C0.42 0.04 0.48 0.1 0.5 0.2 C0.52 0.1 0.58 0.04 0.68 0.04 C0.84 0.04 0.98 0.16 0.98 0.32 C0.98 0.5 0.82 0.68 0.5 0.93 Z"/>
+    </clipPath>
+  `;
+  return svg;
+}
+
+function heading(text: string, className = ""): HTMLHeadingElement {
+  const h1 = document.createElement("h1");
+  h1.className = className;
+  h1.textContent = text;
+  h1.tabIndex = -1;
+  return h1;
+}
+
+function pill(label: string, onClick: () => void): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "pill";
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function clickMe(label: string, onClick: () => void): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "click-me";
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function artSlot(markup: string): HTMLDivElement {
+  const slot = document.createElement("div");
+  slot.className = "art-slot";
+  slot.innerHTML = markup;
+  return slot;
+}
+
+function picture(slot: PhotoSlot, missing: string, className: string): HTMLElement {
+  const frame = document.createElement("figure");
+  frame.className = `photo-frame ${className}`;
+  const visual = document.createElement("div");
+  visual.className = "photo-visual";
+
+  const showMissing = () => {
+    visual.replaceChildren();
+    visual.classList.add("is-missing");
+    const label = document.createElement("span");
+    label.textContent = missing;
+    visual.append(label);
+  };
+
+  if (!slot.image) {
+    showMissing();
+  } else {
+    const img = document.createElement("img");
+    img.alt = slot.alt;
+    img.addEventListener("error", showMissing);
+    img.src = slot.image;
+    visual.append(img);
+  }
+
+  frame.append(visual);
+  if (slot.label) {
+    const caption = document.createElement("figcaption");
+    caption.textContent = slot.label;
+    frame.append(caption);
+  }
+  return frame;
+}
+
+function penguinFigure(choice: { image: string; alt: string; mood: PenguinMood }): HTMLElement {
+  if (!choice.image) {
+    return artSlot(penguinMarkup(choice.mood));
+  }
+  const slot = document.createElement("div");
+  slot.className = "art-slot";
+  const img = document.createElement("img");
+  img.alt = choice.alt;
+  img.addEventListener("error", () => {
+    slot.innerHTML = penguinMarkup(choice.mood);
+  });
+  img.src = choice.image;
+  slot.append(img);
+  return slot;
+}
+
+export function mountGift(root: HTMLElement, content: GiftContent): void {
+  applyGiftTheme(content.theme);
+  document.title = content.pageTitle;
+
+  let pose = 0;
+  let screen: Screen = { name: "gate" };
+
+  const go = (next: Screen) => {
+    screen = next;
+    draw();
+  };
+
+  const advance = (name: Screen["name"]) => {
+    const index = order.indexOf(name);
+    const next = order[index + 1];
+    if (next) {
+      go({ name: next } as Screen);
+    }
+  };
+
+  const draw = () => {
+    const card = document.createElement("article");
+    card.className = `gift-card screen-${screen.name}`;
+
+    if (screen.name === "gate") {
+      const mood = content.gate.moods[pose % content.gate.moods.length] ?? "blush";
+      card.append(
+        heading(content.gate.title),
+        artSlot(penguinMarkup(mood)),
+      );
+      const row = document.createElement("div");
+      row.className = "button-row";
+      row.append(
+        pill(content.gate.yes, () => go({ name: "picker" })),
+        pill(content.gate.no, () => go({ name: "reject" })),
+      );
+      card.append(row);
+    }
+
+    if (screen.name === "reject") {
+      card.append(
+        heading(content.reject.title),
+        artSlot(penguinMarkup(content.reject.mood)),
+      );
+      const row = document.createElement("div");
+      row.className = "button-row";
+      row.append(
+        pill(content.reject.retry, () => {
+          pose += 1;
+          go({ name: "gate" });
+        }),
+      );
+      card.append(row);
+    }
+
+    if (screen.name === "picker") {
+      card.append(heading(content.picker.title, "pink"));
+      const sub = document.createElement("p");
+      sub.className = "subtitle";
+      sub.textContent = content.picker.subtitle;
+      card.append(sub);
+      const row = document.createElement("div");
+      row.className = "choice-row";
+      for (const choice of content.picker.choices) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.append(penguinFigure(choice));
+        const name = document.createElement("span");
+        name.className = "visually-hidden";
+        name.textContent = choice.alt;
+        button.append(name);
+        button.addEventListener("click", () => go({ name: "note", choice }));
+        row.append(button);
+      }
+      card.append(row);
+    }
+
+    if (screen.name === "note") {
+      const line = document.createElement("p");
+      line.className = "note-line";
+      line.textContent = screen.choice.line;
+      line.tabIndex = -1;
+      card.append(penguinFigure(screen.choice), line);
+      card.append(clickMe(content.noteNext, () => go({ name: "birthday" })));
+    }
+
+    if (screen.name === "birthday") {
+      card.append(heading(content.birthday.title, "pink"));
+      const stage = document.createElement("div");
+      stage.className = "party-stage";
+      const duck = artSlot(duckMarkup());
+      duck.classList.add("duck");
+      stage.append(duck, artSlot(penguinMarkup(content.birthday.mood)));
+      card.append(stage);
+      const wish = document.createElement("button");
+      wish.type = "button";
+      wish.className = "wish";
+      wish.textContent = content.birthday.wish;
+      wish.addEventListener("click", () => advance("birthday"));
+      card.append(wish, clickMe(content.birthday.next, () => advance("birthday")));
+    }
+
+    if (screen.name === "letter") {
+      const layout = document.createElement("div");
+      layout.className = "letter-layout";
+      layout.append(
+        picture(
+          {
+            image: content.letter.image,
+            alt: content.letter.imageAlt,
+            label: content.letter.label,
+          },
+          content.missingPhoto,
+          "heart",
+        ),
+      );
+      const letter = document.createElement("div");
+      letter.className = "letter-copy";
+      const title = heading(content.pageTitle, "pink");
+      letter.append(title);
+      for (const line of content.letter.lines) {
+        const p = document.createElement("p");
+        p.textContent = line;
+        letter.append(p);
+      }
+      layout.append(letter);
+      card.append(layout, clickMe(content.letter.next, () => advance("letter")));
+    }
+
+    if (screen.name === "gallery") {
+      card.append(heading(content.gallery.title, "script"));
+      const words = document.createElement("p");
+      words.className = "gallery-words";
+      words.textContent = content.gallery.words.join("  ");
+      const grid = document.createElement("div");
+      grid.className = "mosaic";
+      for (const shot of content.gallery.shots) {
+        grid.append(picture(shot, content.missingPhoto, "heart"));
+      }
+      card.append(words, grid, clickMe(content.gallery.next, () => advance("gallery")));
+    }
+
+    if (screen.name === "question") {
+      card.append(heading(content.question.title, "pink"));
+      const cluster = document.createElement("div");
+      cluster.className = "question-cluster";
+      content.question.shots.forEach((shot, index) => {
+        cluster.append(picture(shot, content.missingPhoto, index === 0 ? "heart main" : "heart"));
+      });
+      const date = document.createElement("p");
+      date.className = "date";
+      date.textContent = content.question.date;
+      card.append(cluster, date, clickMe(content.question.next, () => advance("question")));
+    }
+
+    if (screen.name === "hug") {
+      card.append(heading(content.hug.title, "pink"));
+      const line = document.createElement("p");
+      line.className = "hug-line";
+      line.textContent = content.hug.line;
+      card.append(artSlot(bearMarkup()), line, clickMe(content.hug.next, () => advance("hug")));
+    }
+
+    if (screen.name === "finale") {
+      const title = heading(content.finale.lines.join("\n"), "finale-title");
+      card.append(title);
+    }
+
+    root.replaceChildren(clipDefs(), card);
+    const focusTarget = card.querySelector<HTMLElement>("h1, .note-line");
+    focusTarget?.focus();
+  };
+
+  draw();
+}

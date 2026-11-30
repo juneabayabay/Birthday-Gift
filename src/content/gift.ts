@@ -1,0 +1,197 @@
+export type PenguinMood = "blush" | "shy" | "annoyed" | "gift" | "party";
+
+export type PhotoSlot = {
+  image: string;
+  alt: string;
+  label: string;
+};
+
+export type PenguinChoice = {
+  id: string;
+  image: string;
+  alt: string;
+  line: string;
+  mood: PenguinMood;
+};
+
+export type GiftTheme = {
+  page: string;
+  card: string;
+  ink: string;
+  muted: string;
+  accent: string;
+  accentInk: string;
+  pink: string;
+  pinkSoft: string;
+  fallback: string;
+  finaleInk: string;
+  finaleBar: string;
+  fontDisplay: string;
+  fontBody: string;
+  cardRadiusPx: number;
+};
+
+export type GiftContent = {
+  pageTitle: string;
+  missingPhoto: string;
+  theme: GiftTheme;
+  gate: {
+    title: string;
+    yes: string;
+    no: string;
+    moods: PenguinMood[];
+  };
+  reject: {
+    title: string;
+    retry: string;
+    mood: PenguinMood;
+  };
+  picker: {
+    title: string;
+    subtitle: string;
+    choices: PenguinChoice[];
+  };
+  noteNext: string;
+  birthday: {
+    title: string;
+    wish: string;
+    next: string;
+    mood: PenguinMood;
+  };
+  letter: {
+    image: string;
+    imageAlt: string;
+    label: string;
+    lines: string[];
+    next: string;
+  };
+  gallery: {
+    title: string;
+    words: string[];
+    shots: PhotoSlot[];
+    next: string;
+  };
+  question: {
+    title: string;
+    date: string;
+    shots: PhotoSlot[];
+    next: string;
+  };
+  hug: {
+    title: string;
+    line: string;
+    next: string;
+  };
+  finale: {
+    lines: string[];
+  };
+};
+
+export const gift: GiftContent = {
+  pageTitle: "Happy birthday",
+  missingPhoto: "Add a photo",
+  theme: {
+    page: "#141218",
+    card: "#fffdfb",
+    ink: "#2b241f",
+    muted: "#a15b6b",
+    accent: "#ff5d3a",
+    accentInk: "#fffaf8",
+    pink: "#ef5d8b",
+    pinkSoft: "#ffe4ee",
+    fallback: "#fde7ef",
+    finaleInk: "#f0b39a",
+    finaleBar: "#ff7a3c",
+    fontDisplay: '"Caveat", "Segoe Script", cursive',
+    fontBody: '"Nunito", "Segoe UI", sans-serif',
+    cardRadiusPx: 28,
+  },
+  gate: {
+    title: "Pls accept the gift",
+    yes: "Yes",
+    no: "No",
+    moods: ["blush", "shy"],
+  },
+  reject: {
+    title: "Why did you click no!",
+    retry: "Try again",
+    mood: "annoyed",
+  },
+  picker: {
+    title: "Choose a penguin",
+    subtitle: "Each one has something special to say",
+    choices: [
+      {
+        id: "one",
+        image: "",
+        alt: "First penguin",
+        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
+        mood: "gift",
+      },
+      {
+        id: "two",
+        image: "",
+        alt: "Second penguin",
+        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
+        mood: "gift",
+      },
+      {
+        id: "three",
+        image: "",
+        alt: "Third penguin",
+        line: "REPLACE_WITH_WHAT_THIS_PENGUIN_SAYS",
+        mood: "gift",
+      },
+    ],
+  },
+  noteNext: "Click me",
+  birthday: {
+    title: "Happy birthday",
+    wish: "Make a wish",
+    next: "Click me",
+    mood: "party",
+  },
+  letter: {
+    image: "",
+    imageAlt: "Her photo",
+    label: "REPLACE_WITH_A_LABEL",
+    lines: [
+      "REPLACE_WITH_A_LINE",
+      "REPLACE_WITH_A_LINE",
+      "REPLACE_WITH_A_LINE",
+    ],
+    next: "Click me",
+  },
+  gallery: {
+    title: "REPLACE_WITH_A_TITLE",
+    words: ["REPLACE_WITH_A_WORD", "REPLACE_WITH_A_WORD"],
+    shots: [
+      { image: "", alt: "Photo one", label: "REPLACE_WITH_A_LABEL" },
+      { image: "", alt: "Photo two", label: "REPLACE_WITH_A_LABEL" },
+      { image: "", alt: "Photo three", label: "REPLACE_WITH_A_LABEL" },
+      { image: "", alt: "Photo four", label: "REPLACE_WITH_A_LABEL" },
+      { image: "", alt: "Photo five", label: "REPLACE_WITH_A_LABEL" },
+    ],
+    next: "Click me",
+  },
+  question: {
+    title: "Will you be mine?",
+    date: "REPLACE_WITH_A_DATE",
+    shots: [
+      { image: "", alt: "Photo one", label: "" },
+      { image: "", alt: "Photo two", label: "" },
+      { image: "", alt: "Photo three", label: "" },
+      { image: "", alt: "Photo four", label: "" },
+      { image: "", alt: "Photo five", label: "" },
+    ],
+    next: "Click me",
+  },
+  hug: {
+    title: "Virtual hug for ya!",
+    line: "REPLACE_WITH_A_LINE",
+    next: "Click me",
+  },
+  finale: {
+    lines: ["I love", "you"],
+  },
+};

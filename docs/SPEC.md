@@ -1,5 +1,7 @@
 # SPEC — Birthday Film
 
+The live page is the tap-through gift started from `src/main.ts`. Edit words and photo paths in `src/content/gift.ts`. The film described below is not the current page.
+
 A private, phone-first birthday film for a partner. She opens one link, taps once, and watches. Photos assemble from code, then resolve into the real photographs. One instrumental plays underneath. The site is a static Vite build hosted on Vercel. It has no server and no database.
 
 Sample lines in this document are placeholders. The maker replaces them in `src/config/site.config.ts` before the link is shared. Agents must not invent her name, the memories, the captions, or the letter.
