@@ -40,6 +40,15 @@ export type SiteConfig = {
     captionGapPx: number;
     gateGapPx: number;
     nameLetterSpacing: string;
+    terminal: string;
+    terminalBorder: string;
+    terminalRadiusPx: number;
+    terminalBarPx: number;
+    dotSizePx: number;
+    dotGapPx: number;
+    dotClose: string;
+    dotMin: string;
+    dotZoom: string;
   };
   motion: {
     assembleMs: number;
@@ -56,8 +65,10 @@ export type SiteConfig = {
     rowCount: number;
     glyphColor: string;
     minLuminance: number;
+    colorGamma: number;
     scatterPx: number;
     staggerPortion: number;
+    rowFadePortion: number;
     photoRevealStart: number;
     glyphFadeStart: number;
     maxDevicePixelRatio: number;
@@ -105,9 +116,18 @@ export const siteConfig: SiteConfig = {
     captionGapPx: 20,
     gateGapPx: 32,
     nameLetterSpacing: "0.01em",
+    terminal: "#141210",
+    terminalBorder: "#2c2824",
+    terminalRadiusPx: 12,
+    terminalBarPx: 28,
+    dotSizePx: 8,
+    dotGapPx: 8,
+    dotClose: "#ff5f56",
+    dotMin: "#ffbd2e",
+    dotZoom: "#27c93f",
   },
   motion: {
-    assembleMs: 2200,
+    assembleMs: 3200,
     holdMs: 4000,
     exitMs: 800,
     openingHoldMs: 4000,
@@ -115,16 +135,18 @@ export const siteConfig: SiteConfig = {
     easing: "cubic-bezier(0.22, 1, 0.36, 1)",
   },
   assembly: {
-    glyphSet: "01{}[]();=+-*/<>.",
-    fontSizePx: 18,
-    columnCount: 24,
-    rowCount: 30,
+    glyphSet: ".:-=+*#%@",
+    fontSizePx: 16,
+    columnCount: 42,
+    rowCount: 34,
     glyphColor: "#f4efe8",
-    minLuminance: 0.2,
-    scatterPx: 30,
-    staggerPortion: 0.38,
-    photoRevealStart: 0.38,
-    glyphFadeStart: 0.62,
+    minLuminance: 0,
+    colorGamma: 0.55,
+    scatterPx: 0,
+    staggerPortion: 0.62,
+    rowFadePortion: 0.08,
+    photoRevealStart: 0.7,
+    glyphFadeStart: 0.82,
     maxDevicePixelRatio: 2,
   },
   audio: {

@@ -2,13 +2,13 @@ import type { SiteConfig } from "../config/site.config";
 
 type Cell = {
   glyph: string;
-  alpha: number;
-  sx: number;
-  sy: number;
-  tx: number;
-  ty: number;
+  color: string;
+  x: number;
+  y: number;
   row: number;
 };
+
+const monoWidthRatio = 0.6;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -75,30 +75,30 @@ function sampleCells(
   const cellWidth = width / cols;
   const cellHeight = height / rows;
   const cells: Cell[] = [];
-  const luminanceFloor = 1 - assembly.minLuminance;
 
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
       const index = (row * cols + col) * 4;
-      const luminance =
-        (pixels[index] * 0.2126 + pixels[index + 1] * 0.7152 + pixels[index + 2] * 0.0722) / 255;
-      if (luminance < assembly.minLuminance || luminanceFloor <= 0) {
+      const red = pixels[index] ?? 0;
+      const green = pixels[index + 1] ?? 0;
+      const blue = pixels[index + 2] ?? 0;
+      const luminance = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255;
+      if (luminance < assembly.minLuminance) {
         continue;
       }
-      const alpha = (luminance - assembly.minLuminance) / luminanceFloor;
-      const glyphIndex =
-        (col * 17 + row * 31 + Math.floor(luminance * glyphs.length)) % glyphs.length;
-      const tx = (col + 0.5) * cellWidth;
-      const ty = (row + 0.5) * cellHeight;
-      const jitterSpan = assembly.scatterPx * 2;
-      const jitter = jitterSpan === 0 ? 0 : ((col * 13 + row * 29) % jitterSpan) - assembly.scatterPx;
+      const gamma = assembly.colorGamma > 0 ? assembly.colorGamma : 1;
+      const tone = Math.pow(luminance, gamma);
+      const rampIndex = Math.round(tone * (glyphs.length - 1));
+      const glyph = glyphs[rampIndex] ?? glyphs[glyphs.length - 1];
+      if (!glyph || glyph === " ") {
+        continue;
+      }
+      const lift = (channel: number) => Math.round(Math.pow(channel / 255, gamma) * 255);
       cells.push({
-        glyph: glyphs[glyphIndex] ?? glyphs[0],
-        alpha,
-        tx,
-        ty,
-        sx: tx + jitter,
-        sy: ty - assembly.scatterPx,
+        glyph,
+        color: `rgb(${lift(red)}, ${lift(green)}, ${lift(blue)})`,
+        x: (col + 0.5) * cellWidth,
+        y: (row + 0.5) * cellHeight,
         row,
       });
     }
@@ -139,9 +139,9 @@ export function assembleCodePhoto(input: {
   const { ctx, width, height } = sized;
   const cells = sampleCells(photo, config, width, height);
   const { assembly, motion, theme } = config;
-  const cols = Math.max(1, assembly.columnCount);
   const rows = Math.max(1, assembly.rowCount);
-  const fontSize = Math.min(assembly.fontSizePx, width / cols, height / rows);
+  const cols = Math.max(1, assembly.columnCount);
+  const fontSize = Math.min(assembly.fontSizePx, height / rows, width / cols / monoWidthRatio);
   const started = performance.now();
   const stagger = clamp(assembly.staggerPortion, 0, 0.9);
 
@@ -156,16 +156,17 @@ export function assembleCodePhoto(input: {
       ctx.font = `${fontSize}px ${theme.fontMono}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = assembly.glyphColor;
 
       for (const cell of cells) {
-        const rowDelay = (cell.row / rows) * stagger;
-        const local = clamp((t - rowDelay) / (1 - stagger), 0, 1);
-        const eased = 1 - (1 - local) ** 3;
-        const x = cell.sx + (cell.tx - cell.sx) * eased;
-        const y = cell.sy + (cell.ty - cell.sy) * eased;
-        ctx.globalAlpha = cell.alpha * eased * glyphFade;
-        ctx.fillText(cell.glyph, x, y);
+        const rowStart = (cell.row / rows) * stagger;
+        const appear = smoothstep(rowStart, rowStart + assembly.rowFadePortion, t);
+        const alpha = appear * glyphFade;
+        if (alpha <= 0) {
+          continue;
+        }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = cell.color;
+        ctx.fillText(cell.glyph, cell.x, cell.y);
       }
       ctx.globalAlpha = 1;
 

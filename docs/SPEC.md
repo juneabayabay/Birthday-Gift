@@ -70,7 +70,7 @@ One photograph builds itself out of code, then becomes the real picture. This ep
 
 User stories:
 
-- As his partner, I watch small monospace characters gather into a frame, and then I see the actual photo, sharp and whole.
+- As his partner, I watch the photo print as a colored terminal portrait, the way a picture looks when it is drawn with characters, and then I see the actual photo, sharp and whole.
 - As his partner, I read one caption with that photo.
 - As the maker, a missing or broken image shows a soft color card and the caption, and the page stays up.
 
@@ -127,7 +127,7 @@ Out of scope: a custom domain (optional later), a password wall, analytics, a ba
 
 1. **Gate.** Near-black full screen. Her name in the serif, large. The birthday line under it, smaller. One button: the configured play label (default `Play`). No photo. No music.
 2. **Opening.** The gate leaves. Music begins. Two or three short lines, one after another, in the serif. No photo. This card uses `motion.openingHoldMs`.
-3. **Memory.** For each scene: code pieces gather inside the photo frame for `assembleMs`, the real photograph is fully visible by the end of that phase, the caption fades in, the frame holds for `holdMs`, then the frame exits over `exitMs` into the next scene.
+3. **Memory.** For each scene: the photograph prints top to bottom inside a terminal window for `assembleMs`. Each character takes its color from the picture. The real photograph then replaces that portrait and is fully visible by the end of the phase. The caption fades in, the frame holds for `holdMs`, then the frame exits over `exitMs` into the next scene.
 4. **Closing.** The last photo exits. The letter remains: a few short lines, a birthday wish, and the words he actually wrote. A quiet replay control sits at the bottom. The music fades across `audio.fadeOutMs`. The letter stays until she leaves or taps replay.
 5. **Replay.** The timeline and the track start again from the opening. She does not pass through the gate a second time.
 
@@ -139,7 +139,7 @@ These numbers are the values the config file ships with. Runtime code reads them
 
 | Token | Target |
 | --- | --- |
-| `motion.assembleMs` | 2200 |
+| `motion.assembleMs` | 3200 |
 | `motion.holdMs` | 4000 |
 | `motion.exitMs` | 800 |
 | `motion.openingHoldMs` | 4000 |
@@ -250,6 +250,15 @@ type SiteConfig = {
     captionGapPx: number;
     gateGapPx: number;
     nameLetterSpacing: string;
+    terminal: string;
+    terminalBorder: string;
+    terminalRadiusPx: number;
+    terminalBarPx: number;
+    dotSizePx: number;
+    dotGapPx: number;
+    dotClose: string;
+    dotMin: string;
+    dotZoom: string;
   };
   motion: {
     assembleMs: number;
@@ -266,8 +275,10 @@ type SiteConfig = {
     rowCount: number;
     glyphColor: string;
     minLuminance: number;
+    colorGamma: number;
     scatterPx: number;
     staggerPortion: number;
+    rowFadePortion: number;
     photoRevealStart: number;
     glyphFadeStart: number;
     maxDevicePixelRatio: number;
@@ -281,7 +292,7 @@ type SiteConfig = {
 };
 ```
 
-`assembly.glyphSet` is a short string of characters the canvas may draw, for example `"01{}[]();."`. The canvas samples the photograph's lightness to choose which glyph goes where, then fades those glyphs out as the real image reaches full opacity. The image element is the thing she looks at in the hold phase. The canvas is gone, or fully transparent, by the end of `assemble`.
+`assembly.glyphSet` is a ramp from empty to solid, for example `" .:-=+*#%"`. Darker pixels pick earlier characters. Each drawn character is filled with the color of the pixel it stands for, so the terminal portrait is recognizable before the photograph replaces it. Rows print from top to bottom. The image element is the thing she looks at in the hold phase. The canvas is gone, or fully transparent, by the end of `assemble`.
 
 ### Asset contract
 

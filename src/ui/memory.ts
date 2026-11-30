@@ -27,7 +27,19 @@ export async function mountMemory(
   stage.className = "stage";
 
   const frame = document.createElement("div");
-  frame.className = "frame";
+  frame.className = "frame terminal";
+
+  const bar = document.createElement("div");
+  bar.className = "terminal-bar";
+  for (const color of [config.theme.dotClose, config.theme.dotMin, config.theme.dotZoom]) {
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = color;
+    bar.append(dot);
+  }
+
+  const screen = document.createElement("div");
+  screen.className = "terminal-screen";
 
   const photo = document.createElement("img");
   photo.alt = scene.alt ?? "";
@@ -35,7 +47,8 @@ export async function mountMemory(
   photo.src = scene.image;
 
   const canvas = document.createElement("canvas");
-  frame.append(photo, canvas);
+  screen.append(photo, canvas);
+  frame.append(bar, screen);
   stage.append(frame);
 
   const captionText = scene.caption.trim();
@@ -58,7 +71,7 @@ export async function mountMemory(
     photo.remove();
     const card = document.createElement("div");
     card.className = "fallback";
-    frame.append(card);
+    screen.append(card);
     showCaption();
   };
 

@@ -31,6 +31,12 @@ export function applyTheme(config: SiteConfig): void {
   set("--caption-gap", `${theme.captionGapPx}px`);
   set("--gate-gap", `${theme.gateGapPx}px`);
   set("--name-tracking", theme.nameLetterSpacing);
+  set("--terminal", theme.terminal);
+  set("--terminal-border", theme.terminalBorder);
+  set("--terminal-radius", `${theme.terminalRadiusPx}px`);
+  set("--terminal-bar", `${theme.terminalBarPx}px`);
+  set("--dot-size", `${theme.dotSizePx}px`);
+  set("--dot-gap", `${theme.dotGapPx}px`);
   set("--exit-ms", `${motion.exitMs}ms`);
   set("--easing", motion.easing);
 

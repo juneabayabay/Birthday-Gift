@@ -88,14 +88,38 @@ body {
 .frame {
   position: relative;
   width: 100%;
-  aspect-ratio: var(--frame-aspect);
   overflow: hidden;
-  background: var(--fallback);
+  background: var(--terminal);
+  border: var(--play-border) solid var(--terminal-border);
+  border-radius: var(--terminal-radius);
 }
 
-.frame canvas,
-.frame img,
-.fallback {
+.terminal-bar {
+  height: var(--terminal-bar);
+  display: flex;
+  align-items: center;
+  gap: var(--dot-gap);
+  padding-inline: var(--dot-gap);
+}
+
+.dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  display: block;
+}
+
+.terminal-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--frame-aspect);
+  overflow: hidden;
+  background: var(--terminal);
+}
+
+.terminal-screen canvas,
+.terminal-screen img,
+.terminal-screen .fallback {
   position: absolute;
   inset: 0;
   width: 100%;
