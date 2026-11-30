@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-serif);
+}
+
+#app {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--page-padding);
+}
+
+.gate,
+.stage {
+  width: min(100%, var(--frame-max-width), calc(var(--frame-max-height) * var(--frame-aspect)));
+}
+
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gate h1,
+.gate p {
+  margin: 0;
+}
+
+.gate h1 {
+  font-size: var(--name-size);
+  font-weight: 500;
+  letter-spacing: var(--name-tracking);
+  line-height: 1.12;
+}
+
+.gate .line {
+  margin-top: var(--caption-gap);
+  color: var(--muted);
+  font-size: var(--caption-size);
+}
+
+.play {
+  margin-top: var(--gate-gap);
+  font: inherit;
+  font-size: var(--play-size);
+  color: var(--text);
+  background: transparent;
+  border: var(--play-border) solid var(--accent);
+  border-radius: var(--play-radius);
+  min-height: var(--play-min-height);
+  padding: var(--play-pad-y) var(--play-pad-x);
+  cursor: pointer;
+}
+
+.play:hover,
+.play:focus-visible {
+  color: var(--accent);
+  outline: calc(var(--play-border) * 2) solid var(--accent);
+  outline-offset: var(--play-border);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  animation: rise var(--exit-ms) var(--easing);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--frame-aspect);
+  overflow: hidden;
+  background: var(--fallback);
+}
+
+.frame canvas,
+.frame img,
+.fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.frame img {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.fallback {
+  background: var(--fallback);
+}
+
+.caption {
+  margin: var(--caption-gap) 0 0;
+  font-size: var(--caption-size);
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  transition: opacity var(--exit-ms) var(--easing);
+}
+
+.caption.is-visible {
+  opacity: 1;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+
+  .caption {
+    transition: none;
+  }
+}
