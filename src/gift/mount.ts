@@ -1,5 +1,5 @@
 import type { GiftContent, PenguinChoice, PenguinMood, PhotoSlot } from "../content/gift";
-import { bearMarkup, duckMarkup, penguinMarkup } from "./art";
+import { duckMarkup, penguinMarkup } from "./art";
 
 type Screen =
   | { name: "gate" }
@@ -427,7 +427,11 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const line = document.createElement("p");
       line.className = "hug-line";
       line.textContent = content.hug.line;
-      card.append(artSlot(bearMarkup()), line, clickMe(content.hug.next, () => advance("hug")));
+      card.append(
+        penguinView(content.hug.image, "Penguin giving a hug", "party", content.hug.clip),
+        line,
+        clickMe(content.hug.next, () => advance("hug")),
+      );
     }
 
     if (screen.name === "finale") {

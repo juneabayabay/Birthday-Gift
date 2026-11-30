@@ -98,6 +98,8 @@ export type GiftContent = {
     title: string;
     line: string;
     next: string;
+    image: string;
+    clip: string;
   };
   finale: {
     lines: string[];
@@ -252,9 +254,11 @@ export const gift: GiftContent = {
     next: "Click me",
   },
   hug: {
-    title: "Virtual hug for ya!",
-    line: "This hug is for you.",
+    title: "A hug for you",
+    line: "From me.",
     next: "Click me",
+    image: "/images/penguin-party.jpg",
+    clip: "/images/penguin-hug-two.mp4",
   },
   finale: {
     lines: ["I love", "you"],
