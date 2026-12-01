@@ -133,6 +133,7 @@ export const gift: GiftContent = {
     party: "/images/penguin-party.jpg",
   },
   clips: {
+    blush: "/images/penguin-blush.mp4",
     annoyed: "/images/penguin-cry.mp4",
   },
   theme: {

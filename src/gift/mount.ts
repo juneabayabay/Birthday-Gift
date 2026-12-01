@@ -257,7 +257,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const mood = content.gate.moods[pose % content.gate.moods.length] ?? "blush";
       card.append(
         heading(content.gate.title),
-        penguinView(content.portraits[mood], "Penguin", mood),
+        penguinView(content.portraits[mood], "Penguin", mood, content.clips[mood]),
       );
       const row = document.createElement("div");
       row.className = "button-row";
