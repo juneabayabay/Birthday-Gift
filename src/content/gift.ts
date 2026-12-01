@@ -129,7 +129,7 @@ export type GiftContent = {
 
 export const gift: GiftContent = {
   pageTitle: "Happy birthday",
-  missingPhoto: "A photo belongs here",
+  missingPhoto: "No photo here.",
   backLabel: "Back",
   menuLabel: "Menu",
   penguinsLabel: "Penguins",
@@ -176,20 +176,20 @@ export const gift: GiftContent = {
   },
   picker: {
     title: "Choose a penguin",
-    subtitle: "Each one is different.",
+    subtitle: "",
     hugLabel: "A hug",
     ending: ["hug", "finale"],
     choices: [
       {
         id: "one",
         image: "/images/penguin-gift-a.jpg",
-        alt: "First penguin",
+        alt: "For you",
         mood: "gift",
         clip: "/images/penguin-gift-a.mp4",
         title: "For you",
         photo: {
           image: "/images/her.jpg",
-          alt: "Her photo",
+          alt: "Photo of her",
           label: "",
         },
         lines: [
@@ -204,7 +204,7 @@ export const gift: GiftContent = {
       {
         id: "two",
         image: "/images/penguin-gift-b.jpg",
-        alt: "Second penguin",
+        alt: "My prayer",
         mood: "gift",
         clip: "/images/penguin-gift-b.mp4",
         title: "My prayer",
@@ -221,13 +221,13 @@ export const gift: GiftContent = {
       {
         id: "three",
         image: "/images/penguin-gift-c.jpg",
-        alt: "Third penguin",
+        alt: "Children of God",
         mood: "gift",
         clip: "/images/penguin-gift-c.mp4",
         title: "Children of God",
         photo: null,
         lines: [
-          "You are loved with a love that does not end.",
+          "You are loved. That love does not end.",
         ],
         verse: "See what great love the Father has given us. We are called children of God.",
         reference: "1 John 3:1",
@@ -245,7 +245,7 @@ export const gift: GiftContent = {
   },
   life: {
     title: "For your life",
-    intro: "What I want for your life.",
+    intro: "",
     notes: [
       {
         title: "Wisdom",
@@ -260,7 +260,7 @@ export const gift: GiftContent = {
         title: "Your best",
         lines: [
           "I am praying for a gentle year.",
-          "A year when your heart can be glad.",
+          "I hope your heart is glad.",
         ],
         verse: "",
         reference: "",
@@ -268,8 +268,9 @@ export const gift: GiftContent = {
       {
         title: "Hard days",
         lines: [
-          "Some days will be heavy. That is part of life.",
-          "You do not carry them alone. The Lord is your strength, and I am here.",
+          "Some days will be heavy.",
+          "You do not carry them alone.",
+          "The Lord is your strength, and I am here.",
         ],
         verse: "",
         reference: "",
@@ -288,7 +289,7 @@ export const gift: GiftContent = {
   },
   letter: {
     image: "",
-    imageAlt: "Her photo",
+    imageAlt: "Photo of her",
     label: "REPLACE_WITH_A_LABEL",
     lines: [
       "REPLACE_WITH_A_LINE",
@@ -301,18 +302,18 @@ export const gift: GiftContent = {
     title: "Us",
     words: ["My favorite place is beside you."],
     shots: [
-      { image: "/images/us-night.jpg", alt: "The two of us at night", label: "" },
-      { image: "/images/us-day.jpg", alt: "The two of us", label: "" },
+      { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "" },
+      { image: "/images/us-day.jpg", alt: "Photo of us", label: "" },
     ],
     next: "Continue",
   },
   family: {
     title: "Family",
-    words: ["The people who love you, and who helped make you who you are."],
+    words: ["The people who love you."],
     shots: [
-      { image: "/images/family-couch.jpg", alt: "Her family on the couch", label: "" },
-      { image: "/images/family-table.jpg", alt: "Her family together", label: "" },
-      { image: "/images/family-three.jpg", alt: "Her family at home", label: "" },
+      { image: "/images/family-couch.jpg", alt: "Photo of the family on the couch", label: "" },
+      { image: "/images/family-table.jpg", alt: "Photo of the family together", label: "" },
+      { image: "/images/family-three.jpg", alt: "Photo of the family at home", label: "" },
     ],
     next: "Continue",
   },
@@ -330,7 +331,7 @@ export const gift: GiftContent = {
   },
   hug: {
     title: "Come here.",
-    line: "This hug is mine for you.",
+    line: "This hug is for you.",
     next: "Continue",
     image: "/images/penguin-party.jpg",
     clip: "/images/penguin-hug-two.mp4?v=3",

@@ -308,10 +308,12 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
     if (screen.name === "picker") {
       card.append(heading(content.picker.title, "pink"));
-      const sub = document.createElement("p");
-      sub.className = "subtitle";
-      sub.textContent = content.picker.subtitle;
-      card.append(sub);
+      if (content.picker.subtitle) {
+        const sub = document.createElement("p");
+        sub.className = "subtitle";
+        sub.textContent = content.picker.subtitle;
+        card.append(sub);
+      }
       const row = document.createElement("div");
       row.className = "choice-row";
       for (const choice of content.picker.choices) {
@@ -406,9 +408,6 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
     if (screen.name === "life") {
       card.append(heading(content.life.title, "pink"));
-      const intro = document.createElement("p");
-      intro.className = "life-intro";
-      intro.textContent = content.life.intro;
       const list = document.createElement("div");
       list.className = "life";
       for (const note of content.life.notes) {
@@ -436,7 +435,13 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         }
         list.append(block);
       }
-      card.append(intro, list, clickMe(stepLabel("life"), () => step("life")));
+      if (content.life.intro) {
+        const intro = document.createElement("p");
+        intro.className = "life-intro";
+        intro.textContent = content.life.intro;
+        card.append(intro);
+      }
+      card.append(list, clickMe(stepLabel("life"), () => step("life")));
     }
 
     if (screen.name === "letter") {
