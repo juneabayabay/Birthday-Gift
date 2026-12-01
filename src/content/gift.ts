@@ -196,6 +196,7 @@ export const gift: GiftContent = {
         image: "/images/penguin-gift-b.jpg",
         alt: "Second penguin",
         mood: "gift",
+        clip: "/images/penguin-gift-b.mp4",
         title: "My wish",
         photo: null,
         lines: [
@@ -211,6 +212,7 @@ export const gift: GiftContent = {
         image: "/images/penguin-gift-c.jpg",
         alt: "Third penguin",
         mood: "gift",
+        clip: "/images/penguin-gift-c.mp4",
         title: "Children of God",
         photo: null,
         lines: [
