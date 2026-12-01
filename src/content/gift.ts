@@ -11,6 +11,7 @@ export type PenguinChoice = {
   image: string;
   alt: string;
   mood: PenguinMood;
+  clip?: string;
   title: string;
   photo: PhotoSlot | null;
   lines: string[];
@@ -175,6 +176,7 @@ export const gift: GiftContent = {
         image: "/images/penguin-gift-a.jpg",
         alt: "First penguin",
         mood: "gift",
+        clip: "/images/penguin-gift-a.mp4",
         title: "Happy birthday",
         photo: {
           image: "/images/her.jpg",

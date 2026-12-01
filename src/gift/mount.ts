@@ -196,11 +196,11 @@ function penguinView(
 }
 
 function penguinFigure(
-  choice: { image: string; alt: string; mood: PenguinMood },
+  choice: { image: string; alt: string; mood: PenguinMood; clip?: string },
   portraits: Record<PenguinMood, string>,
 ): HTMLElement {
   const src = choice.image || portraits[choice.mood];
-  return penguinView(src, choice.alt, choice.mood);
+  return penguinView(src, choice.alt, choice.mood, choice.clip);
 }
 
 export function mountGift(root: HTMLElement, content: GiftContent): void {
