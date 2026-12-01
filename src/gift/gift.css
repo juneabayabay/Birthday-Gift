@@ -30,14 +30,10 @@ body {
 }
 
 #app {
+  width: 100%;
   height: 100dvh;
   display: flex;
-  justify-content: center;
-  padding:
-    max(12px, env(safe-area-inset-top))
-    max(12px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(12px, env(safe-area-inset-left));
+  padding: 0;
 }
 
 button,
@@ -56,15 +52,19 @@ figcaption {
 
 .gift-card {
   position: relative;
-  width: min(920px, 100%);
+  width: 100%;
   height: 100%;
   min-height: 0;
   background: var(--card);
   color: var(--ink);
   border: 0;
-  border-radius: var(--card-radius);
-  box-shadow: 0 24px 60px rgba(20, 8, 14, 0.28);
-  padding: 28px 22px 24px;
+  border-radius: 0;
+  box-shadow: none;
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -143,7 +143,7 @@ figcaption {
 
 .art-slot {
   position: relative;
-  width: min(380px, 72vw, 46dvh);
+  width: min(560px, 78vw, 52dvh);
 }
 
 .art-slot:has(.penguin) {
@@ -347,7 +347,7 @@ svg.penguin {
 
 .pill {
   flex: 1 1 140px;
-  max-width: 220px;
+  max-width: min(280px, 42vw);
   min-height: 52px;
   padding: 12px 22px;
   border: 0;
@@ -826,7 +826,11 @@ svg.penguin {
 
 @media (max-width: 720px) {
   .gift-card {
-    padding: 22px 16px 18px;
+    padding:
+      max(22px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
   }
 
   .gift-card:has(.back) {
