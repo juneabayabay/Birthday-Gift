@@ -267,16 +267,19 @@ svg.penguin {
 }
 
 .penguin-note .photo-frame.heart {
-  width: min(220px, 56vw, 32dvh);
-  filter: drop-shadow(0 16px 24px rgba(90, 36, 52, 0.16));
+  width: min(250px, 64vw, 38dvh);
+  filter: drop-shadow(0 18px 28px rgba(90, 36, 52, 0.18));
 }
 
 .penguin-note .photo-visual {
-  background: var(--fallback);
+  aspect-ratio: 4 / 5;
+  background: #cfc6c2;
+  clip-path: url(#heart-portrait);
 }
 
 .penguin-note .photo-visual img {
-  object-position: center 46%;
+  object-fit: cover;
+  object-position: center 34%;
 }
 
 .penguin-note .art-slot {

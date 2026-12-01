@@ -47,6 +47,9 @@ function clipDefs(): SVGSVGElement {
     <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
       <path d="M0.5 0.93 C0.18 0.68 0.02 0.5 0.02 0.32 C0.02 0.16 0.16 0.04 0.32 0.04 C0.42 0.04 0.48 0.1 0.5 0.2 C0.52 0.1 0.58 0.04 0.68 0.04 C0.84 0.04 0.98 0.16 0.98 0.32 C0.98 0.5 0.82 0.68 0.5 0.93 Z"/>
     </clipPath>
+    <clipPath id="heart-portrait" clipPathUnits="objectBoundingBox">
+      <path d="M0.5 0.9 C0.22 0.7 0.05 0.54 0.05 0.36 C0.05 0.18 0.2 0.07 0.35 0.07 C0.44 0.07 0.48 0.13 0.5 0.21 C0.52 0.13 0.56 0.07 0.65 0.07 C0.8 0.07 0.95 0.18 0.95 0.36 C0.95 0.54 0.78 0.7 0.5 0.9 Z"/>
+    </clipPath>
   `;
   return svg;
 }

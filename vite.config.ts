@@ -1,6 +1,37 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
+import { handleUnlock } from "./server/unlock.mjs";
+
+function giftUnlock(): Plugin {
+  const attach = (middlewares: Connect.Server, mode: string) => {
+    const env = loadEnv(mode, process.cwd(), "");
+    middlewares.use((req, res, next) => {
+      const path = req.url?.split("?")[0];
+      if (path !== "/api/unlock") {
+        next();
+        return;
+      }
+      handleUnlock(req, res, env.GIFT_PASSWORD ?? "").catch(() => {
+        if (!res.headersSent) {
+          res.writeHead(500, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+          res.end(JSON.stringify({ ok: false }));
+        }
+      });
+    });
+  };
+
+  return {
+    name: "gift-unlock",
+    configureServer(server) {
+      attach(server.middlewares, server.config.mode);
+    },
+    configurePreviewServer(server) {
+      attach(server.middlewares, "production");
+    },
+  };
+}
 
 export default defineConfig({
+  plugins: [giftUnlock()],
   server: {
     port: 5173,
     strictPort: true,
