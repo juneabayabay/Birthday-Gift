@@ -39,10 +39,18 @@ export type GiftTheme = {
   cardRadiusPx: number;
 };
 
+export type LifeNote = {
+  title: string;
+  lines: string[];
+  verse: string;
+  reference: string;
+};
+
 export type GiftContent = {
   pageTitle: string;
   missingPhoto: string;
   backLabel: string;
+  menuLabel: string;
   portraits: Record<PenguinMood, string>;
   clips: Partial<Record<PenguinMood, string>>;
   theme: GiftTheme;
@@ -68,6 +76,12 @@ export type GiftContent = {
     wish: string;
     next: string;
     mood: PenguinMood;
+  };
+  life: {
+    title: string;
+    intro: string;
+    notes: LifeNote[];
+    next: string;
   };
   letter: {
     image: string;
@@ -110,6 +124,7 @@ export const gift: GiftContent = {
   pageTitle: "Happy birthday",
   missingPhoto: "Add a photo",
   backLabel: "Back",
+  menuLabel: "Menu",
   portraits: {
     blush: "/images/penguin-blush.jpg",
     shy: "/images/penguin-shy.jpg",
@@ -210,6 +225,58 @@ export const gift: GiftContent = {
     wish: "Make a wish",
     next: "Click me",
     mood: "party",
+  },
+  life: {
+    title: "For your life",
+    intro: "A few words from me.",
+    notes: [
+      {
+        title: "Faith",
+        lines: [
+          "Keep your eyes on the Lord.",
+          "He is faithful on quiet days and on hard days.",
+        ],
+        verse: "",
+        reference: "",
+      },
+      {
+        title: "Wisdom",
+        lines: [
+          "When you do not know the way, ask God.",
+          "He gives wisdom with love.",
+        ],
+        verse: "Trust the Lord with all your heart.",
+        reference: "Proverbs 3:5",
+      },
+      {
+        title: "Your best",
+        lines: [
+          "I pray the best for you this year.",
+          "May your days be kind and your heart be glad.",
+        ],
+        verse: "",
+        reference: "",
+      },
+      {
+        title: "Hard days",
+        lines: [
+          "Challenges will come. That is part of life.",
+          "You can stand. The Lord is your strength, and I am here.",
+        ],
+        verse: "",
+        reference: "",
+      },
+      {
+        title: "How to live",
+        lines: [
+          "Live one day at a time.",
+          "Choose hope, be kind, and walk with God.",
+        ],
+        verse: "",
+        reference: "",
+      },
+    ],
+    next: "Click me",
   },
   letter: {
     image: "",

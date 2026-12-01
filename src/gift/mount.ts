@@ -1,5 +1,5 @@
 import type { GiftContent, PenguinChoice, PenguinMood, PhotoSlot } from "../content/gift";
-import { duckMarkup, penguinMarkup } from "./art";
+import { penguinMarkup } from "./art";
 
 type Screen =
   | { name: "gate" }
@@ -7,6 +7,7 @@ type Screen =
   | { name: "picker" }
   | { name: "note"; choice: PenguinChoice }
   | { name: "birthday" }
+  | { name: "life" }
   | { name: "letter" }
   | { name: "gallery" }
   | { name: "family" }
@@ -16,6 +17,7 @@ type Screen =
 
 const order: Screen["name"][] = [
   "birthday",
+  "life",
   "gallery",
   "family",
   "hug",
@@ -222,6 +224,13 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     draw();
   };
 
+  const toMenu = () => {
+    history.length = 0;
+    history.push({ name: "gate" });
+    screen = { name: "picker" };
+    draw();
+  };
+
   const advance = (name: Screen["name"]) => {
     const index = order.indexOf(name);
     const next = order[index + 1];
@@ -238,8 +247,9 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const backButton = document.createElement("button");
       backButton.type = "button";
       backButton.className = "back";
-      backButton.textContent = content.backLabel;
-      backButton.addEventListener("click", back);
+      const atEnd = screen.name === "finale";
+      backButton.textContent = atEnd ? content.menuLabel : content.backLabel;
+      backButton.addEventListener("click", atEnd ? toMenu : back);
       card.append(backButton);
     }
 
@@ -337,9 +347,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       card.append(heading(content.birthday.title, "pink"));
       const stage = document.createElement("div");
       stage.className = "party-stage";
-      const duck = artSlot(duckMarkup());
-      duck.classList.add("duck");
-      stage.append(duck, penguinView(content.portraits[content.birthday.mood], "Penguin", content.birthday.mood));
+      stage.append(penguinView(content.portraits[content.birthday.mood], "Penguin", content.birthday.mood));
       card.append(stage);
       const wish = document.createElement("button");
       wish.type = "button";
@@ -347,6 +355,41 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       wish.textContent = content.birthday.wish;
       wish.addEventListener("click", () => advance("birthday"));
       card.append(wish, clickMe(content.birthday.next, () => advance("birthday")));
+    }
+
+    if (screen.name === "life") {
+      card.append(heading(content.life.title, "pink"));
+      const intro = document.createElement("p");
+      intro.className = "life-intro";
+      intro.textContent = content.life.intro;
+      const list = document.createElement("div");
+      list.className = "life";
+      for (const note of content.life.notes) {
+        const block = document.createElement("section");
+        block.className = "life-note";
+        const title = document.createElement("h2");
+        title.textContent = note.title;
+        block.append(title);
+        for (const text of note.lines) {
+          const line = document.createElement("p");
+          line.textContent = text;
+          block.append(line);
+        }
+        if (note.verse) {
+          const verse = document.createElement("p");
+          verse.className = "verse";
+          verse.textContent = note.verse;
+          block.append(verse);
+        }
+        if (note.reference) {
+          const reference = document.createElement("p");
+          reference.className = "reference";
+          reference.textContent = note.reference;
+          block.append(reference);
+        }
+        list.append(block);
+      }
+      card.append(intro, list, clickMe(content.life.next, () => advance("life")));
     }
 
     if (screen.name === "letter") {

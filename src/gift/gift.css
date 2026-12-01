@@ -32,6 +32,7 @@ body {
 
 button,
 h1,
+h2,
 p,
 figcaption {
   overflow-wrap: anywhere;
@@ -390,12 +391,104 @@ svg.penguin {
 .wish {
   border: 0;
   background: transparent;
+  color: var(--pink);
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  text-decoration: none;
   min-height: 48px;
-  padding: 8px 12px;
+  padding: 4px 12px;
+}
+
+.screen-birthday {
+  justify-content: center;
+  gap: 12px;
+}
+
+.screen-birthday .party-stage {
+  width: min(300px, 52vw, 44dvh);
+}
+
+.screen-birthday .art-slot {
+  width: 100%;
+}
+
+.screen-life {
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: left;
+}
+
+.screen-life h1 {
+  align-self: center;
+  text-align: center;
+}
+
+.life-intro {
+  margin: 0;
+  align-self: center;
+  color: var(--pink);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+
+.life {
+  width: min(100%, 640px);
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.life-note {
+  background: rgba(255, 253, 251, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+}
+
+.life-note h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 700;
+  color: var(--pink);
+  line-height: 1.1;
+}
+
+.life-note p {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  line-height: 1.45;
+}
+
+.life-note p + p {
+  margin-top: 4px;
+}
+
+.life-note .verse {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+  color: var(--pink);
+  line-height: 1.25;
+}
+
+.life-note .reference {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.screen-life .click-me {
+  position: static;
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+.gift-card.screen-life:has(.click-me) {
+  padding-bottom: 28px;
 }
 
 .click-me {
@@ -605,15 +698,9 @@ svg.penguin {
 
 .party-stage {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
   width: 100%;
-}
-
-.duck {
-  width: min(90px, 18vw);
-  margin-bottom: 24px;
 }
 
 .screen-finale {
@@ -672,6 +759,10 @@ svg.penguin {
 
   .screen-hug .hug-line {
     font-size: 1.35rem;
+  }
+
+  .screen-birthday .party-stage {
+    width: min(190px, 32dvh);
   }
 }
 
@@ -732,8 +823,13 @@ svg.penguin {
   .screen-letter,
   .screen-gallery,
   .screen-family,
+  .screen-life,
   .screen-question {
     overflow: auto;
+  }
+
+  .finale-title {
+    font-size: clamp(3.2rem, 18vw, 6rem);
   }
 
   .family {
