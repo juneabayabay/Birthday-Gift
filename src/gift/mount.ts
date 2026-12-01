@@ -1,4 +1,4 @@
-import type { GiftContent, PenguinChoice, PenguinMood, PhotoSlot } from "../content/gift";
+import type { GiftContent, GiftPage, PenguinChoice, PenguinMood, PhotoSlot } from "../content/gift";
 import { penguinMarkup } from "./art";
 
 type Screen =
@@ -14,15 +14,6 @@ type Screen =
   | { name: "question" }
   | { name: "hug" }
   | { name: "finale" };
-
-const order: Screen["name"][] = [
-  "birthday",
-  "life",
-  "gallery",
-  "family",
-  "hug",
-  "finale",
-];
 
 function applyGiftTheme(theme: GiftContent["theme"]): void {
   const root = document.documentElement;
@@ -209,6 +200,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
   let pose = 0;
   let screen: Screen = { name: "gate" };
+  let trail: GiftPage[] = [];
   const history: Screen[] = [];
 
   const go = (next: Screen) => {
@@ -233,12 +225,30 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     draw();
   };
 
-  const advance = (name: Screen["name"]) => {
-    const index = order.indexOf(name);
-    const next = order[index + 1];
-    if (next) {
-      go({ name: next } as Screen);
+  const openTrail = (pages: GiftPage[]) => {
+    trail = pages;
+    const first = pages[0];
+    if (first) {
+      go({ name: first });
+      return;
     }
+    toMenu();
+  };
+
+  const step = (name: GiftPage) => {
+    const index = trail.indexOf(name);
+    const next = index >= 0 ? trail[index + 1] : undefined;
+    if (next) {
+      go({ name: next });
+      return;
+    }
+    toMenu();
+  };
+
+  const stepLabel = (name: GiftPage) => {
+    const index = trail.indexOf(name);
+    const next = index >= 0 ? trail[index + 1] : undefined;
+    return next ? content.noteNext : content.penguinsLabel;
   };
 
   const draw = () => {
@@ -307,6 +317,12 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         row.append(button);
       }
       card.append(row);
+      const hug = document.createElement("button");
+      hug.type = "button";
+      hug.className = "ending";
+      hug.textContent = content.picker.hugLabel;
+      hug.addEventListener("click", () => openTrail(content.picker.ending));
+      card.append(hug);
     }
 
     if (screen.name === "note") {
@@ -342,7 +358,8 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         closing.textContent = screen.choice.closing;
         note.append(closing);
       }
-      card.append(note, clickMe(content.noteNext, () => go({ name: "birthday" })));
+      const choice = screen.choice;
+      card.append(note, clickMe(content.noteNext, () => openTrail(choice.pages)));
     }
 
     if (screen.name === "birthday") {
@@ -355,8 +372,8 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       wish.type = "button";
       wish.className = "wish";
       wish.textContent = content.birthday.wish;
-      wish.addEventListener("click", () => advance("birthday"));
-      card.append(wish, clickMe(content.birthday.next, () => advance("birthday")));
+      wish.addEventListener("click", () => step("birthday"));
+      card.append(wish, clickMe(stepLabel("birthday"), () => step("birthday")));
     }
 
     if (screen.name === "life") {
@@ -391,7 +408,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         }
         list.append(block);
       }
-      card.append(intro, list, clickMe(content.life.next, () => advance("life")));
+      card.append(intro, list, clickMe(stepLabel("life"), () => step("life")));
     }
 
     if (screen.name === "letter") {
@@ -418,7 +435,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         letter.append(p);
       }
       layout.append(letter);
-      card.append(layout, clickMe(content.letter.next, () => advance("letter")));
+      card.append(layout, clickMe(content.letter.next, toMenu));
     }
 
     if (screen.name === "gallery") {
@@ -438,7 +455,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         }
         grid.append(picture(shot, content.missingPhoto, "heart"));
       });
-      card.append(words, grid, clickMe(content.gallery.next, () => advance("gallery")));
+      card.append(words, grid, clickMe(stepLabel("gallery"), () => step("gallery")));
     }
 
     if (screen.name === "family") {
@@ -451,7 +468,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       for (const shot of content.family.shots) {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
-      card.append(words, grid, clickMe(content.family.next, () => advance("family")));
+      card.append(words, grid, clickMe(stepLabel("family"), () => step("family")));
     }
 
     if (screen.name === "question") {
@@ -464,7 +481,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const date = document.createElement("p");
       date.className = "date";
       date.textContent = content.question.date;
-      card.append(cluster, date, clickMe(content.question.next, () => advance("question")));
+      card.append(cluster, date, clickMe(content.question.next, toMenu));
     }
 
     if (screen.name === "hug") {
@@ -475,7 +492,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       card.append(
         penguinView(content.hug.image, "Penguin giving a hug", "party", content.hug.clip),
         line,
-        clickMe(content.hug.next, () => advance("hug")),
+        clickMe(stepLabel("hug"), () => step("hug")),
       );
     }
 

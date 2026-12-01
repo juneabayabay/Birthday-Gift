@@ -385,7 +385,9 @@ svg.penguin {
 .pill:hover,
 .pill:focus-visible,
 .wish:focus-visible,
-.click-me:focus-visible {
+.click-me:focus-visible,
+.ending:hover,
+.ending:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
@@ -628,9 +630,26 @@ svg.penguin {
 
 .gallery-words {
   margin: 0;
+  max-width: 34ch;
   color: var(--pink);
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2.1rem);
+  text-align: center;
+}
+
+.ending {
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 8px 28px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  box-shadow: 0 5px 0 var(--accent-deep);
+  cursor: pointer;
 }
 
 .screen-gallery .click-me,

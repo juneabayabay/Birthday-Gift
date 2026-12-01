@@ -6,6 +6,8 @@ export type PhotoSlot = {
   label: string;
 };
 
+export type GiftPage = "birthday" | "life" | "gallery" | "family" | "hug" | "finale";
+
 export type PenguinChoice = {
   id: string;
   image: string;
@@ -18,6 +20,7 @@ export type PenguinChoice = {
   verse: string;
   reference: string;
   closing: string;
+  pages: GiftPage[];
 };
 
 export type GiftTheme = {
@@ -52,6 +55,7 @@ export type GiftContent = {
   missingPhoto: string;
   backLabel: string;
   menuLabel: string;
+  penguinsLabel: string;
   portraits: Record<PenguinMood, string>;
   clips: Partial<Record<PenguinMood, string>>;
   theme: GiftTheme;
@@ -69,6 +73,8 @@ export type GiftContent = {
   picker: {
     title: string;
     subtitle: string;
+    hugLabel: string;
+    ending: GiftPage[];
     choices: PenguinChoice[];
   };
   noteNext: string;
@@ -126,6 +132,7 @@ export const gift: GiftContent = {
   missingPhoto: "Add a photo",
   backLabel: "Back",
   menuLabel: "Menu",
+  penguinsLabel: "Penguins",
   portraits: {
     blush: "/images/penguin-blush.jpg",
     shy: "/images/penguin-shy.jpg",
@@ -157,19 +164,21 @@ export const gift: GiftContent = {
     cardRadiusPx: 28,
   },
   gate: {
-    title: "Pls accept the gift",
+    title: "This gift is for you.",
     yes: "Yes",
     no: "No",
     moods: ["blush", "shy"],
   },
   reject: {
-    title: "Why did you click no!",
+    title: "Please don't say no.",
     retry: "Try again",
     mood: "annoyed",
   },
   picker: {
     title: "Choose a penguin",
-    subtitle: "Each one has something special to say",
+    subtitle: "Open each one. They are not the same.",
+    hugLabel: "A hug",
+    ending: ["hug", "finale"],
     choices: [
       {
         id: "one",
@@ -177,19 +186,20 @@ export const gift: GiftContent = {
         alt: "First penguin",
         mood: "gift",
         clip: "/images/penguin-gift-a.mp4",
-        title: "Happy birthday",
+        title: "For you",
         photo: {
           image: "/images/her.jpg",
           alt: "Her photo",
           label: "",
         },
         lines: [
-          "You are special to me.",
-          "I love you.",
+          "You are the person I thank God for.",
+          "My heart is full when I am with you.",
         ],
         verse: "",
         reference: "",
         closing: "",
+        pages: ["gallery"],
       },
       {
         id: "two",
@@ -197,15 +207,16 @@ export const gift: GiftContent = {
         alt: "Second penguin",
         mood: "gift",
         clip: "/images/penguin-gift-b.mp4",
-        title: "My wish",
+        title: "My prayer",
         photo: null,
         lines: [
-          "I want your heart to be happy this year.",
-          "You are not alone. I am with you.",
+          "I pray this year is kind to your heart.",
+          "When the day feels heavy, I am with you.",
         ],
         verse: "",
         reference: "",
         closing: "",
+        pages: ["birthday", "life"],
       },
       {
         id: "three",
@@ -216,39 +227,31 @@ export const gift: GiftContent = {
         title: "Children of God",
         photo: null,
         lines: [
-          "Your life is precious to God.",
+          "You are loved with a love that does not end.",
         ],
         verse: "See what great love the Father has given us. We are called children of God.",
         reference: "1 John 3:1",
-        closing: "You can trust Him.",
+        closing: "You can rest in that.",
+        pages: ["family"],
       },
     ],
   },
-  noteNext: "Click me",
+  noteNext: "Continue",
   birthday: {
     title: "Happy birthday",
     wish: "Make a wish",
-    next: "Click me",
+    next: "Continue",
     mood: "party",
   },
   life: {
     title: "For your life",
-    intro: "A few words from me.",
+    intro: "What I want for your life.",
     notes: [
-      {
-        title: "Faith",
-        lines: [
-          "Keep your eyes on the Lord.",
-          "He is faithful on quiet days and on hard days.",
-        ],
-        verse: "",
-        reference: "",
-      },
       {
         title: "Wisdom",
         lines: [
-          "When you do not know the way, ask God.",
-          "He gives wisdom with love.",
+          "You do not have to know every step.",
+          "Ask Him. He leads you with love.",
         ],
         verse: "Trust the Lord with all your heart.",
         reference: "Proverbs 3:5",
@@ -256,8 +259,8 @@ export const gift: GiftContent = {
       {
         title: "Your best",
         lines: [
-          "I pray the best for you this year.",
-          "May your days be kind and your heart be glad.",
+          "I am praying for a gentle year.",
+          "A year when your heart can be glad.",
         ],
         verse: "",
         reference: "",
@@ -265,8 +268,8 @@ export const gift: GiftContent = {
       {
         title: "Hard days",
         lines: [
-          "Challenges will come. That is part of life.",
-          "You can stand. The Lord is your strength, and I am here.",
+          "Some days will be heavy. That is part of life.",
+          "You do not carry them alone. The Lord is your strength, and I am here.",
         ],
         verse: "",
         reference: "",
@@ -274,14 +277,14 @@ export const gift: GiftContent = {
       {
         title: "How to live",
         lines: [
-          "Live one day at a time.",
-          "Choose hope, be kind, and walk with God.",
+          "Take the day in front of you.",
+          "Hope, be kind, and walk with God.",
         ],
         verse: "",
         reference: "",
       },
     ],
-    next: "Click me",
+    next: "Continue",
   },
   letter: {
     image: "",
@@ -292,26 +295,26 @@ export const gift: GiftContent = {
       "REPLACE_WITH_A_LINE",
       "REPLACE_WITH_A_LINE",
     ],
-    next: "Click me",
+    next: "Continue",
   },
   gallery: {
     title: "Us",
-    words: ["You and me."],
+    words: ["My favorite place is beside you."],
     shots: [
       { image: "/images/us-night.jpg", alt: "The two of us at night", label: "" },
       { image: "/images/us-day.jpg", alt: "The two of us", label: "" },
     ],
-    next: "Click me",
+    next: "Continue",
   },
   family: {
     title: "Family",
-    words: ["The people who love you."],
+    words: ["The people who love you, and who helped make you who you are."],
     shots: [
       { image: "/images/family-couch.jpg", alt: "Her family on the couch", label: "" },
       { image: "/images/family-table.jpg", alt: "Her family together", label: "" },
       { image: "/images/family-three.jpg", alt: "Her family at home", label: "" },
     ],
-    next: "Click me",
+    next: "Continue",
   },
   question: {
     title: "Will you be mine?",
@@ -323,12 +326,12 @@ export const gift: GiftContent = {
       { image: "", alt: "Photo four", label: "" },
       { image: "", alt: "Photo five", label: "" },
     ],
-    next: "Click me",
+    next: "Continue",
   },
   hug: {
-    title: "A hug for you",
-    line: "From me.",
-    next: "Click me",
+    title: "Come here.",
+    line: "This hug is mine for you.",
+    next: "Continue",
     image: "/images/penguin-party.jpg",
     clip: "/images/penguin-hug-two.mp4",
   },
