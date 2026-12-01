@@ -142,7 +142,7 @@ export const gift: GiftContent = {
   },
   clips: {
     blush: "/images/penguin-blush.mp4?v=2",
-    annoyed: "/images/penguin-cry-hard.mp4",
+    annoyed: "/images/penguin-cry-hard.mp4?v=3",
   },
   theme: {
     page: "#2a1822",
