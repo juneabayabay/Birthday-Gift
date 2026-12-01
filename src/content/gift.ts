@@ -129,7 +129,7 @@ export type GiftContent = {
 
 export const gift: GiftContent = {
   pageTitle: "Happy birthday",
-  missingPhoto: "Add a photo",
+  missingPhoto: "A photo belongs here",
   backLabel: "Back",
   menuLabel: "Menu",
   penguinsLabel: "Penguins",
@@ -176,7 +176,7 @@ export const gift: GiftContent = {
   },
   picker: {
     title: "Choose a penguin",
-    subtitle: "Open each one. They are not the same.",
+    subtitle: "Each one is different.",
     hugLabel: "A hug",
     ending: ["hug", "finale"],
     choices: [

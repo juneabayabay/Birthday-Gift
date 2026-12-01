@@ -59,10 +59,10 @@ function heading(text: string, className = ""): HTMLHeadingElement {
   return h1;
 }
 
-function pill(label: string, onClick: () => void): HTMLButtonElement {
+function pill(label: string, onClick: () => void, quiet = false): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "pill";
+  button.className = quiet ? "pill pill-quiet" : "pill";
   button.textContent = label;
   button.addEventListener("click", onClick);
   return button;
@@ -72,9 +72,19 @@ function clickMe(label: string, onClick: () => void): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "click-me";
-  button.textContent = label;
+  const mark = document.createElement("span");
+  mark.className = "click-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = "♥";
+  const text = document.createElement("span");
+  text.textContent = label;
+  button.append(mark, text);
   button.addEventListener("click", onClick);
   return button;
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function artSlot(markup: string): HTMLDivElement {
@@ -126,7 +136,7 @@ function penguinView(
 ): HTMLElement {
   const slot = document.createElement("div");
   slot.className = "art-slot";
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = prefersReducedMotion();
 
   const still = () => {
     const img = document.createElement("img");
@@ -253,7 +263,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
   const draw = () => {
     const card = document.createElement("article");
-    card.className = `gift-card screen-${screen.name}`;
+    card.className = `gift-card screen-${screen.name} is-entering`;
 
     if (screen.name !== "gate" && history.length > 0) {
       const backButton = document.createElement("button");
@@ -275,7 +285,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       row.className = "button-row";
       row.append(
         pill(content.gate.yes, () => go({ name: "picker" })),
-        pill(content.gate.no, () => go({ name: "reject" })),
+        pill(content.gate.no, () => go({ name: "reject" }), true),
       );
       card.append(row);
     }
@@ -308,10 +318,11 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice";
+        button.setAttribute("aria-label", choice.title || choice.alt);
         button.append(penguinFigure(choice, content.portraits));
         const name = document.createElement("span");
-        name.className = "visually-hidden";
-        name.textContent = choice.alt;
+        name.className = "choice-name";
+        name.textContent = choice.title;
         button.append(name);
         button.addEventListener("click", () => go({ name: "note", choice }));
         row.append(button);
@@ -372,7 +383,24 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       wish.type = "button";
       wish.className = "wish";
       wish.textContent = content.birthday.wish;
-      wish.addEventListener("click", () => step("birthday"));
+      wish.addEventListener("click", () => {
+        stage.classList.remove("is-wishing");
+        void stage.offsetWidth;
+        stage.classList.add("is-wishing");
+        if (!prefersReducedMotion()) {
+          for (let i = 0; i < 5; i += 1) {
+            const heart = document.createElement("span");
+            heart.className = "wish-heart";
+            heart.setAttribute("aria-hidden", "true");
+            heart.textContent = "♥";
+            heart.style.left = `${18 + i * 15}%`;
+            heart.style.animationDelay = `${i * 70}ms`;
+            stage.append(heart);
+            heart.addEventListener("animationend", () => heart.remove());
+          }
+        }
+        window.setTimeout(() => stage.classList.remove("is-wishing"), 720);
+      });
       card.append(wish, clickMe(stepLabel("birthday"), () => step("birthday")));
     }
 
@@ -503,9 +531,14 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
     root.replaceChildren(clipDefs(), card);
     armPenguins(card);
+    const title = card.querySelector("h1");
+    if (title instanceof HTMLElement) {
+      title.focus({ preventScroll: true });
+    }
   };
 
 function armPenguins(card: HTMLElement): void {
+  const reduceMotion = prefersReducedMotion();
   card.querySelectorAll<HTMLElement>(".art-slot").forEach((slot) => {
     const penguin = slot.querySelector(".penguin");
     if (!penguin) {
@@ -517,6 +550,9 @@ function armPenguins(card: HTMLElement): void {
       }
     });
     slot.addEventListener("pointerdown", () => {
+      if (reduceMotion) {
+        return;
+      }
       slot.classList.remove("is-happy");
       void slot.offsetWidth;
       slot.classList.add("is-happy");
