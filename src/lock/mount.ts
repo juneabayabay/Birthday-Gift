@@ -1,4 +1,4 @@
-const wrongMessage = "That word is not recognized.";
+const wrongMessage = "Incorrect.";
 const dateMessage = "That date does not match.";
 const quietMessage = "This needs a moment. Try again.";
 
@@ -6,13 +6,14 @@ function waitMessage(retryAt: number): string {
   const remaining = Math.max(0, retryAt - Date.now());
   const hours = Math.ceil(remaining / (60 * 60 * 1000));
   if (hours >= 2) {
-    return `This will rest for about ${hours} hours. You may try again after that.`;
+    return `Locked for ${hours} hours.`;
   }
   if (remaining >= 60 * 60 * 1000) {
-    return "This will rest for about 1 hour. You may try again after that.";
+    return "Locked for 1 hour.";
   }
   const minutes = Math.max(1, Math.ceil(remaining / 60000));
-  return `This will rest for about ${minutes} minutes. You may try again after that.`;
+  const unit = minutes === 1 ? "minute" : "minutes";
+  return `Locked for ${minutes} ${unit}.`;
 }
 
 const eyeSvg = `
