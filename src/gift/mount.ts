@@ -164,10 +164,12 @@ function penguinView(
     });
     video.src = clip;
     slot.append(video);
-    void video.play().catch(() => {
-      video.remove();
-      still();
-    });
+    const start = () => {
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    };
+    video.addEventListener("canplay", start, { once: true });
+    start();
   } else {
     still();
   }
