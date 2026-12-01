@@ -134,14 +134,14 @@ export const gift: GiftContent = {
   menuLabel: "Menu",
   penguinsLabel: "Penguins",
   portraits: {
-    blush: "/images/penguin-blush.jpg",
+    blush: "/images/penguin-blush.jpg?v=3",
     shy: "/images/penguin-shy.jpg",
     annoyed: "/images/penguin-no.jpg",
     gift: "/images/penguin-gift-a.jpg",
     party: "/images/penguin-party.jpg",
   },
   clips: {
-    blush: "/images/penguin-blush.mp4?v=2",
+    blush: "/images/penguin-blush.mp4?v=3",
     annoyed: "/images/penguin-cry-hard.mp4?v=4",
   },
   theme: {
