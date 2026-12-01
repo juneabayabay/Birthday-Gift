@@ -1,11 +1,21 @@
 import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
-import { handleUnlock } from "./server/unlock.mjs";
+import { handleBirthday, handleUnlock } from "./server/unlock.mjs";
 
 function giftUnlock(): Plugin {
   const attach = (middlewares: Connect.Server, mode: string) => {
     const env = loadEnv(mode, process.cwd(), "");
     middlewares.use((req, res, next) => {
       const path = req.url?.split("?")[0];
+      const fail = () => {
+        if (!res.headersSent) {
+          res.writeHead(500, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+          res.end(JSON.stringify({ ok: false }));
+        }
+      };
+      if (path === "/api/birthday") {
+        handleBirthday(req, res, { birthday: env.GIFT_BIRTHDAY ?? "" }).catch(fail);
+        return;
+      }
       if (path !== "/api/unlock") {
         next();
         return;
@@ -14,12 +24,7 @@ function giftUnlock(): Plugin {
         secret: env.GIFT_PASSWORD ?? "",
         limit: env.GIFT_ATTEMPT_LIMIT,
         lockoutHours: env.GIFT_LOCKOUT_HOURS,
-      }).catch(() => {
-        if (!res.headersSent) {
-          res.writeHead(500, { "Content-Type": "application/json", "Cache-Control": "no-store" });
-          res.end(JSON.stringify({ ok: false }));
-        }
-      });
+      }).catch(fail);
     });
   };
 

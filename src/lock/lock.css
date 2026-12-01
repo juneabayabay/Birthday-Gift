@@ -67,25 +67,30 @@ html.is-locked body {
   animation: lock-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.lock-mark {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  color: var(--lock-gold);
+.lock-watch {
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
-  background: rgba(255, 250, 245, 0.55);
-  box-shadow: 0 0 0 8px rgba(196, 165, 116, 0.08);
+  overflow: hidden;
+  background: #f6ebe4;
+  box-shadow: 0 0 0 8px rgba(196, 165, 116, 0.12);
 }
 
-.lock-mark svg {
-  width: 30px;
-  height: 30px;
+.lock-penguin {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  display: block;
+  background: transparent;
 }
 
-.lock-mark .shackle {
-  transform-origin: 16px 22px;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+.lock-watch.is-mad {
+  box-shadow: 0 0 0 8px rgba(125, 68, 80, 0.16);
+}
+
+.lock-watch.is-glad {
+  box-shadow: 0 0 0 10px rgba(196, 165, 116, 0.22);
 }
 
 .lock h1 {
@@ -108,6 +113,10 @@ html.is-locked body {
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.65;
+}
+
+.lock-form[hidden] {
+  display: none;
 }
 
 .lock-form {
@@ -144,13 +153,21 @@ html.is-locked body {
   font: inherit;
   font-size: 16px;
   font-weight: 600;
-  padding: 0 52px 0 20px;
+  padding: 0 20px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .lock-field input::placeholder {
   color: #b09a90;
   font-weight: 600;
+}
+
+.lock-field:has(.lock-reveal) input {
+  padding-right: 52px;
+}
+
+.lock-field input[type="date"] {
+  color-scheme: light;
 }
 
 .lock-field input:focus {
@@ -252,16 +269,6 @@ html.is-locked body {
   transform: none;
 }
 
-.lock.is-open .lock-mark {
-  color: #c4a36a;
-  box-shadow: 0 0 0 10px rgba(196, 165, 116, 0.16);
-  transition: box-shadow 0.45s ease, color 0.45s ease;
-}
-
-.lock.is-open .shackle {
-  transform: translateY(-4px) rotate(-16deg);
-}
-
 .lock.is-open .lock-panel {
   animation: lock-bloom 0.45s ease;
 }
@@ -333,9 +340,8 @@ html.is-locked body {
     opacity: 0;
   }
 
-  .lock-mark .shackle,
   .lock-open,
-  .lock.is-open .lock-mark {
+  .lock-watch {
     transition: none;
   }
 }
@@ -360,9 +366,9 @@ html.is-locked body {
     gap: 10px;
   }
 
-  .lock-mark {
-    width: 44px;
-    height: 44px;
+  .lock-watch {
+    width: 96px;
+    height: 96px;
   }
 
   .lock h1 {

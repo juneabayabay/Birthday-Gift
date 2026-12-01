@@ -63,7 +63,7 @@ export function nextAttempt(row, { ok, now, limit, lockoutMs }) {
   const locked = until > now;
 
   if (ok) {
-    return { row: null, status: 200, retryAt: 0 };
+    return { row: { failures: 0, until: 0, passed: true }, status: 200, retryAt: 0 };
   }
   if (locked) {
     return { row: { failures, until }, status: 429, retryAt: until };
@@ -164,4 +164,53 @@ export async function handleUnlock(req, res, options = {}) {
     return;
   }
   send(res, 401, { ok: false });
+}
+
+function calendarDate(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(text) ? text : "";
+}
+
+export async function handleBirthday(req, res, options = {}) {
+  if (req.method !== "POST") {
+    res.writeHead(405, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      Allow: "POST",
+    });
+    res.end(JSON.stringify({ ok: false }));
+    return;
+  }
+
+  let birthday = "";
+  try {
+    const raw = await readBody(req);
+    const data = raw ? JSON.parse(raw) : {};
+    birthday = calendarDate(data.birthday);
+  } catch (error) {
+    const status = error && error.status === 413 ? 413 : 400;
+    send(res, status, { ok: false });
+    return;
+  }
+
+  if (!birthday) {
+    send(res, 400, { ok: false });
+    return;
+  }
+
+  const expected = calendarDate(options.birthday);
+  const store = readStore();
+  const key = clientKey(req);
+  if (!store[key]?.passed) {
+    send(res, 401, { ok: false });
+    return;
+  }
+  if (expected && !passwordsMatch(birthday, expected)) {
+    send(res, 401, { ok: false });
+    return;
+  }
+
+  delete store[key];
+  writeStore(store);
+  send(res, 200, { ok: true });
 }

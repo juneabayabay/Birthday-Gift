@@ -2,7 +2,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleUnlock } from "./unlock.mjs";
+import { handleBirthday, handleUnlock } from "./unlock.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = resolve(root, "dist");
@@ -81,6 +81,10 @@ const server = createServer(async (req, res) => {
       limit: process.env.GIFT_ATTEMPT_LIMIT,
       lockoutHours: process.env.GIFT_LOCKOUT_HOURS,
     });
+    return;
+  }
+  if (url.pathname === "/api/birthday") {
+    await handleBirthday(req, res, { birthday: process.env.GIFT_BIRTHDAY ?? "" });
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {
