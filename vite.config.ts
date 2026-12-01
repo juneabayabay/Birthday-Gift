@@ -13,7 +13,11 @@ function giftUnlock(): Plugin {
         }
       };
       if (path === "/api/birthday") {
-        handleBirthday(req, res, { birthday: env.GIFT_BIRTHDAY ?? "" }).catch(fail);
+        handleBirthday(req, res, {
+          birthday: env.GIFT_BIRTHDAY ?? "",
+          limit: env.GIFT_ATTEMPT_LIMIT,
+          lockoutHours: env.GIFT_LOCKOUT_HOURS,
+        }).catch(fail);
         return;
       }
       if (path !== "/api/unlock") {

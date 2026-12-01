@@ -1,5 +1,5 @@
 const wrongMessage = "Incorrect.";
-const dateMessage = "That date does not match.";
+const dateMessage = "Incorrect.";
 const quietMessage = "This needs a moment. Try again.";
 
 function waitMessage(retryAt: number): string {
@@ -279,10 +279,15 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ birthday: dayInput.value }),
       });
-      const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; retryAt?: number } | null;
       if (response.ok && data?.ok === true) {
         dayError.textContent = "";
         openGift();
+        return;
+      }
+      if (response.status === 429 && typeof data?.retryAt === "number") {
+        dayError.textContent = waitMessage(data.retryAt);
+        dayInput.focus();
         return;
       }
       dayError.textContent = response.status === 401 || response.status === 400 ? dateMessage : quietMessage;

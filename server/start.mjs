@@ -84,7 +84,11 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (url.pathname === "/api/birthday") {
-    await handleBirthday(req, res, { birthday: process.env.GIFT_BIRTHDAY ?? "" });
+    await handleBirthday(req, res, {
+      birthday: process.env.GIFT_BIRTHDAY ?? "",
+      limit: process.env.GIFT_ATTEMPT_LIMIT,
+      lockoutHours: process.env.GIFT_LOCKOUT_HOURS,
+    });
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {

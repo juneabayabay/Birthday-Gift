@@ -60,21 +60,22 @@ export function nextAttempt(row, { ok, now, limit, lockoutMs }) {
   const current = row && typeof row === "object" ? row : { failures: 0, until: 0 };
   const failures = Number(current.failures) || 0;
   const until = Number(current.until) || 0;
+  const passed = current.passed === true;
   const locked = until > now;
 
   if (ok) {
     return { row: { failures: 0, until: 0, passed: true }, status: 200, retryAt: 0 };
   }
   if (locked) {
-    return { row: { failures, until }, status: 429, retryAt: until };
+    return { row: { failures, until, passed }, status: 429, retryAt: until };
   }
 
   const nextFailures = failures + 1;
   if (nextFailures >= limit) {
     const retryAt = now + lockoutMs;
-    return { row: { failures: 0, until: retryAt }, status: 429, retryAt };
+    return { row: { failures: 0, until: retryAt, passed: false }, status: 429, retryAt };
   }
-  return { row: { failures: nextFailures, until: 0 }, status: 401, retryAt: 0 };
+  return { row: { failures: nextFailures, until: 0, passed }, status: 401, retryAt: 0 };
 }
 
 function readBody(req, limit = 2048) {
@@ -199,18 +200,43 @@ export async function handleBirthday(req, res, options = {}) {
   }
 
   const expected = calendarDate(options.birthday);
-  const store = readStore();
-  const key = clientKey(req);
-  if (!store[key]?.passed) {
-    send(res, 401, { ok: false });
-    return;
-  }
-  if (expected && !passwordsMatch(birthday, expected)) {
-    send(res, 401, { ok: false });
+  const { limit, lockoutMs } = unlockSettings(options);
+  if (!expected) {
+    send(res, 503, { ok: false });
     return;
   }
 
-  delete store[key];
+  const now = Date.now();
+  const store = readStore();
+  const key = clientKey(req);
+  const row = store[key];
+  const locked = (Number(row?.until) || 0) > now;
+  if (!row?.passed) {
+    send(res, locked ? 429 : 401, locked ? { ok: false, retryAt: Number(row.until) } : { ok: false });
+    return;
+  }
+
+  const decision = nextAttempt(row, {
+    ok: passwordsMatch(birthday, expected),
+    now,
+    limit,
+    lockoutMs,
+  });
+
+  if (decision.status === 200) {
+    delete store[key];
+  } else if (decision.row) {
+    store[key] = decision.row;
+  }
   writeStore(store);
-  send(res, 200, { ok: true });
+
+  if (decision.status === 200) {
+    send(res, 200, { ok: true });
+    return;
+  }
+  if (decision.status === 429) {
+    send(res, 429, { ok: false, retryAt: decision.retryAt });
+    return;
+  }
+  send(res, 401, { ok: false });
 }
