@@ -11,23 +11,25 @@ html {
 html,
 body,
 #app {
-  min-height: 100%;
+  height: 100%;
+  min-height: 100dvh;
+}
+
+html,
+body {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse 78% 68% at 50% 42%, var(--glow) 0%, transparent 64%),
-    var(--page);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
 }
 
 #app {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: clamp(12px, 3vw, 28px);
+  height: 100dvh;
+  padding: 0;
 }
 
 button,
@@ -46,15 +48,20 @@ figcaption {
 
 .gift-card {
   position: relative;
-  width: min(960px, 100%);
-  min-height: min(680px, calc(100dvh - 32px));
-  max-height: calc(100dvh - 32px);
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
   background: var(--card);
   color: var(--ink);
-  border: 1px solid var(--gold);
-  border-radius: var(--card-radius);
-  box-shadow: 0 24px 70px rgba(20, 8, 14, 0.42);
-  padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 48px) clamp(20px, 3vw, 36px);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -135,7 +142,7 @@ figcaption {
 
 .art-slot {
   position: relative;
-  width: min(300px, 82%, 46dvh);
+  width: min(380px, 72vw, 46dvh);
 }
 
 .art-slot:has(.penguin) {
@@ -766,16 +773,19 @@ svg.penguin {
   }
 }
 
-@media (max-width: 720px) {
-  #app {
-    padding: 12px;
+@media (min-width: 721px) {
+  .choice {
+    max-width: 280px;
   }
+}
 
+@media (max-width: 720px) {
   .gift-card {
-    width: 100%;
-    min-height: calc(100dvh - 24px);
-    max-height: calc(100dvh - 24px);
-    border-radius: 22px;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
   }
 
   .screen-gate,
