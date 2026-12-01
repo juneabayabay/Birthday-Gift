@@ -19,22 +19,18 @@
   overflow: auto;
   color: var(--lock-ink);
   background:
-    radial-gradient(ellipse 70% 48% at 50% -8%, rgba(232, 205, 196, 0.85), transparent 68%),
-    radial-gradient(ellipse 42% 36% at 92% 100%, rgba(212, 184, 140, 0.28), transparent 70%),
-    radial-gradient(ellipse 36% 30% at 4% 88%, rgba(226, 196, 198, 0.35), transparent 72%),
-    linear-gradient(180deg, #fbf7f2 0%, var(--lock-cream) 48%, #f3e7e4 100%);
+    radial-gradient(ellipse 55% 40% at 50% 0%, rgba(232, 214, 196, 0.45), transparent 70%),
+    #f4efe8;
   font-family: "Nunito", "Segoe UI", sans-serif;
 }
 
 html.is-locked,
 html.is-locked body {
-  background: #f7f1ea;
+  background: #f4efe8;
 }
 
 .lock-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  display: none;
 }
 
 .lock-mote {
@@ -57,23 +53,32 @@ html.is-locked body {
 
 .lock-panel {
   position: relative;
-  width: min(100%, 34rem);
+  width: min(100%, 24rem);
   margin: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 16px;
+  gap: 14px;
   animation: lock-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.lock-kicker {
+  margin: 2px 0 0;
+  color: var(--lock-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
 .lock-watch {
-  width: 128px;
-  height: 128px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
   overflow: hidden;
   background: #f6ebe4;
-  box-shadow: 0 0 0 8px rgba(196, 165, 116, 0.12);
+  box-shadow: 0 0 0 1px rgba(176, 142, 110, 0.35);
 }
 
 .lock-penguin {
@@ -97,7 +102,7 @@ html.is-locked body {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   font-weight: 500;
-  font-size: clamp(2.35rem, 6vw, 3.6rem);
+  font-size: clamp(2.15rem, 6vw, 3rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -110,7 +115,7 @@ html.is-locked body {
   margin: 0;
   max-width: 26rem;
   color: var(--lock-muted);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.65;
 }
@@ -235,21 +240,22 @@ html.is-locked body {
   height: 54px;
   border: 0;
   border-radius: 999px;
-  background: var(--lock-rose);
-  color: #fffaf7;
+  background: #3a2e2a;
+  color: #f7f1ea;
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(125, 68, 80, 0.18);
+  box-shadow: none;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lock-open:hover {
-  background: var(--lock-rose-deep);
+  background: #2b221f;
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(125, 68, 80, 0.22);
+  box-shadow: none;
 }
 
 .lock-open:active {
@@ -367,8 +373,8 @@ html.is-locked body {
   }
 
   .lock-watch {
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
   }
 
   .lock h1 {

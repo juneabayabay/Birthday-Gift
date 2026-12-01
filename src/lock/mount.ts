@@ -1,4 +1,4 @@
-const wrongMessage = "That is not the word. Try once more.";
+const wrongMessage = "That word is not recognized.";
 const dateMessage = "That date does not match.";
 const quietMessage = "This needs a moment. Try again.";
 
@@ -79,12 +79,16 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     void penguin.play().catch(() => undefined);
   };
 
+  const kicker = document.createElement("p");
+  kicker.className = "lock-kicker";
+  kicker.textContent = "Private";
+
   const title = document.createElement("h1");
-  title.textContent = "For you";
+  title.textContent = "For one person";
 
   const lead = document.createElement("p");
   lead.className = "lock-lead";
-  lead.textContent = "Something was set aside. It opens with a word only you would know.";
+  lead.textContent = "If this is yours, you already know the word.";
 
   const form = document.createElement("form");
   form.className = "lock-form";
@@ -102,7 +106,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   input.id = "gift-password";
   input.type = "password";
   input.name = "password";
-  input.placeholder = "A word only we know";
+  input.placeholder = "Enter the word";
   input.autocomplete = "off";
   input.spellcheck = false;
   input.enterKeyHint = "go";
@@ -123,7 +127,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   const button = document.createElement("button");
   button.type = "submit";
   button.className = "lock-open";
-  button.textContent = "Continue";
+  button.textContent = "Enter";
 
   const dayForm = document.createElement("form");
   dayForm.className = "lock-form";
@@ -159,7 +163,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   form.append(field, error, button);
   dayField.append(dayLabel, dayInput);
   dayForm.append(dayField, dayError, dayButton);
-  panel.append(watch, title, lead, form, dayForm);
+  panel.append(watch, kicker, title, lead, form, dayForm);
   screen.append(sky, panel);
   root.replaceChildren(screen);
   void penguin.play().catch(() => undefined);
@@ -237,8 +241,9 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
       if (response.ok && data?.ok === true) {
         showMood("glad");
         error.textContent = "";
+        kicker.textContent = "Private";
         title.textContent = "Your birthday";
-        lead.textContent = "One date, and what is waiting can open.";
+        lead.textContent = "The day you were born.";
         form.hidden = true;
         dayForm.hidden = false;
         dayInput.focus();
