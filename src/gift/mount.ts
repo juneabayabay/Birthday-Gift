@@ -450,17 +450,19 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     if (screen.name === "letter") {
       const layout = document.createElement("div");
       layout.className = "letter-layout";
-      layout.append(
-        picture(
-          {
-            image: content.letter.image,
-            alt: content.letter.imageAlt,
-            label: content.letter.label,
-          },
-          content.missingPhoto,
-          "heart",
-        ),
-      );
+      if (content.letter.image) {
+        layout.append(
+          picture(
+            {
+              image: content.letter.image,
+              alt: content.letter.imageAlt,
+              label: content.letter.label,
+            },
+            content.missingPhoto,
+            "heart",
+          ),
+        );
+      }
       const letter = document.createElement("div");
       letter.className = "letter-copy";
       const title = heading(content.pageTitle, "pink");
@@ -471,7 +473,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         letter.append(p);
       }
       layout.append(letter);
-      card.append(layout, clickMe(content.letter.next, toMenu));
+      card.append(layout, clickMe(stepLabel("letter"), () => step("letter")));
     }
 
     if (screen.name === "gallery") {
