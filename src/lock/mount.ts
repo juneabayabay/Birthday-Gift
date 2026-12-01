@@ -1,6 +1,19 @@
 const wrongMessage = "Hmm, not quite, my love. Try again. ❤️";
 const quietMessage = "The lock needs a moment. Try again. ❤️";
 
+function waitMessage(retryAt: number): string {
+  const remaining = Math.max(0, retryAt - Date.now());
+  const hours = Math.ceil(remaining / (60 * 60 * 1000));
+  if (hours >= 2) {
+    return `Rest a while, my love. Try again in about ${hours} hours.`;
+  }
+  if (remaining >= 60 * 60 * 1000) {
+    return "Rest a while, my love. Try again in about 1 hour.";
+  }
+  const minutes = Math.max(1, Math.ceil(remaining / 60000));
+  return `Rest a while, my love. Try again in about ${minutes} minutes.`;
+}
+
 const lockSvg = `
   <svg viewBox="0 0 48 48" aria-hidden="true">
     <path class="shackle" d="M16 22 V16.5 a8 8 0 0 1 16 0 V22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -142,7 +155,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
       });
-      const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; retryAt?: number } | null;
       if (response.ok && data?.ok === true) {
         leaving = true;
         error.textContent = "";
@@ -161,6 +174,10 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
           }
         });
         window.setTimeout(finish, reducedMotion() ? 280 : 1400);
+        return;
+      }
+      if (response.status === 429 && typeof data?.retryAt === "number") {
+        fail(waitMessage(data.retryAt));
         return;
       }
       fail(response.status === 401 || response.status === 400 ? wrongMessage : quietMessage);

@@ -10,7 +10,11 @@ function giftUnlock(): Plugin {
         next();
         return;
       }
-      handleUnlock(req, res, env.GIFT_PASSWORD ?? "").catch(() => {
+      handleUnlock(req, res, {
+        secret: env.GIFT_PASSWORD ?? "",
+        limit: env.GIFT_ATTEMPT_LIMIT,
+        lockoutHours: env.GIFT_LOCKOUT_HOURS,
+      }).catch(() => {
         if (!res.headersSent) {
           res.writeHead(500, { "Content-Type": "application/json", "Cache-Control": "no-store" });
           res.end(JSON.stringify({ ok: false }));

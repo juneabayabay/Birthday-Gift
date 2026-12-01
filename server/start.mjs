@@ -76,7 +76,11 @@ await loadEnvFile();
 const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://127.0.0.1:${port}`);
   if (url.pathname === "/api/unlock") {
-    await handleUnlock(req, res, process.env.GIFT_PASSWORD ?? "");
+    await handleUnlock(req, res, {
+      secret: process.env.GIFT_PASSWORD ?? "",
+      limit: process.env.GIFT_ATTEMPT_LIMIT,
+      lockoutHours: process.env.GIFT_LOCKOUT_HOURS,
+    });
     return;
   }
   if (req.method !== "GET" && req.method !== "HEAD") {

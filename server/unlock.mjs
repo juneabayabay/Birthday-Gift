@@ -1,4 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const storePath = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "unlock-attempts.json");
 
 export function passwordsMatch(input, secret) {
   const given = Buffer.from(String(input), "utf8");
@@ -12,6 +17,64 @@ export function passwordsMatch(input, secret) {
   given.copy(left);
   expected.copy(right);
   return given.length === expected.length && timingSafeEqual(left, right);
+}
+
+function positiveNumber(value, fallback) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+export function unlockSettings(options = {}) {
+  const source = typeof options === "string" ? { secret: options } : options;
+  return {
+    secret: typeof source.secret === "string" ? source.secret.trim() : "",
+    limit: Math.floor(positiveNumber(source.limit, 5)),
+    lockoutMs: positiveNumber(source.lockoutHours, 2) * 60 * 60 * 1000,
+  };
+}
+
+function readStore() {
+  try {
+    const parsed = JSON.parse(readFileSync(storePath, "utf8"));
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStore(store) {
+  mkdirSync(dirname(storePath), { recursive: true });
+  writeFileSync(storePath, JSON.stringify(store));
+}
+
+function clientKey(req) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const raw =
+    typeof forwarded === "string" && forwarded.trim().length > 0
+      ? forwarded.split(",")[0].trim()
+      : (req.socket?.remoteAddress ?? "unknown");
+  return raw.replace(/^::ffff:/, "");
+}
+
+export function nextAttempt(row, { ok, now, limit, lockoutMs }) {
+  const current = row && typeof row === "object" ? row : { failures: 0, until: 0 };
+  const failures = Number(current.failures) || 0;
+  const until = Number(current.until) || 0;
+  const locked = until > now;
+
+  if (ok) {
+    return { row: null, status: 200, retryAt: 0 };
+  }
+  if (locked) {
+    return { row: { failures, until }, status: 429, retryAt: until };
+  }
+
+  const nextFailures = failures + 1;
+  if (nextFailures >= limit) {
+    const retryAt = now + lockoutMs;
+    return { row: { failures: 0, until: retryAt }, status: 429, retryAt };
+  }
+  return { row: { failures: nextFailures, until: 0 }, status: 401, retryAt: 0 };
 }
 
 function readBody(req, limit = 2048) {
@@ -32,7 +95,15 @@ function readBody(req, limit = 2048) {
   });
 }
 
-export async function handleUnlock(req, res, secret) {
+function send(res, status, body) {
+  res.writeHead(status, {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+  });
+  res.end(JSON.stringify(body));
+}
+
+export async function handleUnlock(req, res, options = {}) {
   if (req.method !== "POST") {
     res.writeHead(405, {
       "Content-Type": "application/json",
@@ -50,28 +121,47 @@ export async function handleUnlock(req, res, secret) {
     password = typeof data.password === "string" ? data.password.trim() : "";
   } catch (error) {
     const status = error && error.status === 413 ? 413 : 400;
-    res.writeHead(status, {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    });
-    res.end(JSON.stringify({ ok: false }));
+    send(res, status, { ok: false });
     return;
   }
 
-  const configured = typeof secret === "string" ? secret.trim() : "";
-  if (!configured) {
-    res.writeHead(503, {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    });
-    res.end(JSON.stringify({ ok: false }));
+  const { secret, limit, lockoutMs } = unlockSettings(options);
+  if (!secret) {
+    send(res, 503, { ok: false });
     return;
   }
 
-  const ok = passwordsMatch(password, configured);
-  res.writeHead(ok ? 200 : 401, {
-    "Content-Type": "application/json",
-    "Cache-Control": "no-store",
+  const now = Date.now();
+  const store = readStore();
+  for (const key of Object.keys(store)) {
+    const until = Number(store[key]?.until) || 0;
+    if (until > 0 && until <= now) {
+      delete store[key];
+    }
+  }
+
+  const key = clientKey(req);
+  const decision = nextAttempt(store[key], {
+    ok: passwordsMatch(password, secret),
+    now,
+    limit,
+    lockoutMs,
   });
-  res.end(JSON.stringify({ ok }));
+
+  if (decision.row) {
+    store[key] = decision.row;
+  } else {
+    delete store[key];
+  }
+  writeStore(store);
+
+  if (decision.status === 200) {
+    send(res, 200, { ok: true });
+    return;
+  }
+  if (decision.status === 429) {
+    send(res, 429, { ok: false, retryAt: decision.retryAt });
+    return;
+  }
+  send(res, 401, { ok: false });
 }
