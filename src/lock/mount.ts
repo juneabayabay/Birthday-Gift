@@ -24,7 +24,7 @@ const eyeSvg = `
 `;
 
 const penguinClips = {
-  watch: "/images/penguin-watch.mp4?v=1",
+  watch: "/images/penguin-watch.mp4?v=2",
   mad: "/images/penguin-cry-hard.mp4?v=4",
   glad: "/images/penguin-hug-two.mp4?v=3",
 } as const;
