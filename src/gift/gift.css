@@ -238,9 +238,22 @@ svg.penguin {
   width: 100%;
 }
 
+.screen-reject .art-slot {
+  width: min(280px, 64vw, 40dvh);
+}
+
+.screen-reject .art-slot video.penguin,
+.screen-reject .art-slot img.penguin {
+  mask-image: radial-gradient(ellipse 74% 76% at 50% 46%, #000 52%, transparent 76%);
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 40%;
+  background: transparent;
+}
+
 .screen-gate .button-row,
 .screen-reject .button-row {
-  margin-top: auto;
+  margin-top: 8px;
 }
 
 .penguin-note {
