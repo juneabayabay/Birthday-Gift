@@ -333,7 +333,7 @@ export const gift: GiftContent = {
     line: "This hug is mine for you.",
     next: "Continue",
     image: "/images/penguin-party.jpg",
-    clip: "/images/penguin-hug-two.mp4",
+    clip: "/images/penguin-hug-two.mp4?v=3",
   },
   finale: {
     lines: ["I love", "you"],
