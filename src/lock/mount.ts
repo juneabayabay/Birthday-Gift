@@ -79,16 +79,8 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     void penguin.play().catch(() => undefined);
   };
 
-  const kicker = document.createElement("p");
-  kicker.className = "lock-kicker";
-  kicker.textContent = "Private";
-
   const title = document.createElement("h1");
-  title.textContent = "For one person";
-
-  const lead = document.createElement("p");
-  lead.className = "lock-lead";
-  lead.textContent = "If this is yours, you already know the word.";
+  title.textContent = "Private";
 
   const form = document.createElement("form");
   form.className = "lock-form";
@@ -106,7 +98,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   input.id = "gift-password";
   input.type = "password";
   input.name = "password";
-  input.placeholder = "Enter the word";
+  input.placeholder = "";
   input.autocomplete = "off";
   input.spellcheck = false;
   input.enterKeyHint = "go";
@@ -127,7 +119,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   const button = document.createElement("button");
   button.type = "submit";
   button.className = "lock-open";
-  button.textContent = "Enter";
+  button.setAttribute("aria-label", "Enter");
 
   const dayForm = document.createElement("form");
   dayForm.className = "lock-form";
@@ -157,16 +149,15 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   const dayButton = document.createElement("button");
   dayButton.type = "submit";
   dayButton.className = "lock-open";
-  dayButton.textContent = "Continue";
+  dayButton.setAttribute("aria-label", "Enter");
 
   field.append(label, input, toggle);
   form.append(field, error, button);
   dayField.append(dayLabel, dayInput);
   dayForm.append(dayField, dayError, dayButton);
-  panel.append(watch, kicker, title, lead, form, dayForm);
-  screen.append(sky, panel);
+  panel.append(title, form, dayForm);
+  screen.append(panel);
   root.replaceChildren(screen);
-  void penguin.play().catch(() => undefined);
 
   let pending = false;
   let leaving = false;
@@ -180,7 +171,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   const openGift = () => {
     leaving = true;
     screen.classList.add("is-open");
-    dayButton.textContent = "Opening";
+    dayButton.setAttribute("aria-label", "Opening");
     const finish = () => {
       if (!leaving) {
         return;
@@ -241,9 +232,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
       if (response.ok && data?.ok === true) {
         showMood("glad");
         error.textContent = "";
-        kicker.textContent = "Private";
-        title.textContent = "Your birthday";
-        lead.textContent = "The day you were born.";
+        title.textContent = "Private";
         form.hidden = true;
         dayForm.hidden = false;
         dayInput.focus();
