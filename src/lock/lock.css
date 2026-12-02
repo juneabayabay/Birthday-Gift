@@ -58,15 +58,14 @@ html.is-locked body {
 
 .lamp {
   position: absolute;
-  left: max(24px, 6vw);
-  top: 50%;
+  left: max(28px, 7vw);
+  bottom: max(40px, 8vh);
   z-index: 2;
-  width: 140px;
-  height: 360px;
+  width: 150px;
+  height: 392px;
   padding: 0;
   border: 0;
   background: transparent;
-  transform: translateY(-54%);
   cursor: pointer;
 }
 
@@ -117,21 +116,34 @@ html.is-locked body {
 }
 
 .lamp-stem {
-  top: 70px;
+  top: 68px;
   z-index: 1;
-  width: 5px;
-  height: 230px;
-  background: linear-gradient(#1c1c1c, #0a0a0a);
+  width: 6px;
+  height: 268px;
+  background: linear-gradient(#2a2a2a, #101010);
   transform: translateX(-50%);
 }
 
 .lamp-foot {
-  top: 292px;
+  top: 312px;
   z-index: 1;
-  width: 86px;
-  height: 16px;
+  width: 124px;
+  height: 30px;
   border-radius: 50%;
-  background: #0c0c0c;
+  background: radial-gradient(ellipse at 50% 36%, #3c3c3c, #161616 46%, #0a0a0a 74%);
+  transform: translateX(-50%);
+}
+
+.lamp-foot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: -1;
+  width: 168px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.85), transparent 72%);
   transform: translateX(-50%);
 }
 
@@ -232,6 +244,13 @@ html.is-locked body {
   box-shadow: 0 12px 28px rgba(236, 190, 90, 0.75);
 }
 
+.lock.is-lit .lamp-foot::before {
+  width: 280px;
+  height: 36px;
+  top: 12px;
+  background: radial-gradient(ellipse, rgba(226, 184, 90, 0.34), transparent 70%);
+}
+
 .lock.is-lit {
   background:
     radial-gradient(ellipse 46% 70% at 24% 48%, rgba(214, 170, 80, 0.16), transparent 70%),
@@ -241,9 +260,9 @@ html.is-locked body {
 .lock-panel {
   position: absolute;
   right: max(28px, 7vw);
-  top: 50%;
+  bottom: max(56px, 9vh);
   z-index: 3;
-  width: min(24rem, calc(100% - 230px));
+  width: min(24rem, calc(100% - 240px));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -251,14 +270,14 @@ html.is-locked body {
   gap: 14px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-46%);
+  transform: translateY(8px);
   transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
 }
 
 .lock.is-lit .lock-panel {
   opacity: 1;
   visibility: visible;
-  transform: translateY(-50%);
+  transform: none;
 }
 
 .lock-kicker {
@@ -556,8 +575,9 @@ html.is-locked body {
 @media (max-width: 640px) {
   .lamp {
     left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%);
+    top: auto;
+    bottom: max(24px, 5vh);
+    transform: translateX(-50%);
   }
 
   .lock.is-lit .lamp-stem,
@@ -567,7 +587,8 @@ html.is-locked body {
 
   .lock.is-lit .lamp {
     top: 12px;
-    transform: translate(-50%, 0) scale(0.82);
+    bottom: auto;
+    transform: translateX(-50%) scale(0.82);
     transform-origin: top center;
   }
 
