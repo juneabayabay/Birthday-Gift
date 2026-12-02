@@ -11,6 +11,7 @@ type Screen =
   | { name: "letter" }
   | { name: "gallery" }
   | { name: "her" }
+  | { name: "childhood" }
   | { name: "family" }
   | { name: "question" }
   | { name: "hug" }
@@ -508,6 +509,19 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
       card.append(words, grid, clickMe(stepLabel("her"), () => step("her")));
+    }
+
+    if (screen.name === "childhood") {
+      card.append(heading(content.childhood.title, "script"));
+      const words = document.createElement("p");
+      words.className = "gallery-words";
+      words.textContent = content.childhood.words.join("  ");
+      const grid = document.createElement("div");
+      grid.className = "childhood";
+      for (const shot of content.childhood.shots) {
+        grid.append(picture(shot, content.missingPhoto, "heart"));
+      }
+      card.append(words, grid, clickMe(stepLabel("childhood"), () => step("childhood")));
     }
 
     if (screen.name === "family") {

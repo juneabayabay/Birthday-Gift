@@ -623,6 +623,7 @@ svg.penguin {
 
 .screen-gallery,
 .screen-her,
+.screen-childhood,
 .screen-family {
   justify-content: center;
   gap: 14px;
@@ -688,28 +689,56 @@ svg.penguin {
 }
 
 .screen-her,
+.screen-childhood,
 .screen-family {
   justify-content: flex-start;
 }
 
-.her {
+.her,
+.childhood {
   width: min(100%, 640px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.her .photo-frame:first-child {
+.her .photo-frame:first-child,
+.childhood .photo-frame:first-child {
   grid-column: 1 / -1;
 }
 
-.her .photo-visual {
+.her .photo-visual,
+.childhood .photo-visual {
   width: 100%;
   aspect-ratio: 3 / 4;
   clip-path: none;
   border-radius: 22px;
   border: 1px solid var(--gold);
   box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
+}
+
+.childhood .photo-frame:nth-child(3) .photo-visual {
+  aspect-ratio: 4 / 3;
+}
+
+.childhood .photo-frame:nth-child(4) .photo-visual {
+  aspect-ratio: 5 / 8;
+}
+
+.childhood .photo-frame:nth-child(5) .photo-visual {
+  aspect-ratio: 3 / 4;
+}
+
+.childhood .photo-frame:nth-child(5) .photo-visual img {
+  object-position: center 30%;
+}
+
+.childhood .photo-frame:nth-child(6) .photo-visual {
+  aspect-ratio: 1 / 1;
+}
+
+.childhood .photo-frame:nth-child(2) .photo-visual img {
+  object-position: center 24%;
 }
 
 .her .photo-visual img {
@@ -765,9 +794,15 @@ svg.penguin {
 
 .screen-gallery h1.script,
 .screen-her h1.script,
+.screen-childhood h1.script,
 .screen-family h1.script {
   font-size: clamp(3rem, 6vw, 4.4rem);
   line-height: 0.9;
+}
+
+.screen-childhood h1.script {
+  max-width: 10ch;
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
 }
 
 .question-cluster {
@@ -891,6 +926,7 @@ svg.penguin {
 
   .screen-gallery,
   .screen-her,
+  .screen-childhood,
   .screen-family {
     justify-content: flex-start;
   }
@@ -922,13 +958,15 @@ svg.penguin {
   .screen-letter,
   .screen-gallery,
   .screen-her,
+  .screen-childhood,
   .screen-family,
   .screen-life,
   .screen-question {
     overflow: auto;
   }
 
-  .her {
+  .her,
+  .childhood {
     width: min(100%, 420px);
   }
 

@@ -6,7 +6,7 @@ export type PhotoSlot = {
   label: string;
 };
 
-export type GiftPage = "birthday" | "life" | "gallery" | "her" | "family" | "letter" | "hug" | "finale";
+export type GiftPage = "birthday" | "life" | "gallery" | "her" | "childhood" | "family" | "letter" | "hug" | "finale";
 
 export type PenguinChoice = {
   id: string;
@@ -104,6 +104,12 @@ export type GiftContent = {
     next: string;
   };
   her: {
+    title: string;
+    words: string[];
+    shots: PhotoSlot[];
+    next: string;
+  };
+  childhood: {
     title: string;
     words: string[];
     shots: PhotoSlot[];
@@ -238,7 +244,7 @@ export const gift: GiftContent = {
         verse: "See what great love the Father has given us. We are called children of God.",
         reference: "1 John 3:1",
         closing: "You can rest in that.",
-        pages: ["family"],
+        pages: ["childhood", "family"],
       },
     ],
   },
@@ -374,6 +380,19 @@ export const gift: GiftContent = {
       { image: "/images/her-05.jpg", alt: "A portrait of her", label: "" },
       { image: "/images/her-06.jpg", alt: "Her outside", label: "" },
       { image: "/images/her-07.jpg", alt: "Her in a grey hoodie", label: "" },
+    ],
+    next: "Continue",
+  },
+  childhood: {
+    title: "When you were small",
+    words: ["Before I knew you."],
+    shots: [
+      { image: "/images/childhood-01.jpg", alt: "Her as a little girl in a studio portrait", label: "" },
+      { image: "/images/childhood-02.jpg", alt: "Her smiling as a child", label: "" },
+      { image: "/images/childhood-03.jpg", alt: "Her as a baby", label: "" },
+      { image: "/images/childhood-04.jpg", alt: "Her standing in sunglasses", label: "" },
+      { image: "/images/childhood-05.jpg", alt: "Her as a young girl", label: "" },
+      { image: "/images/childhood-06.jpg", alt: "Her as a baby on a red blanket", label: "" },
     ],
     next: "Continue",
   },
