@@ -362,7 +362,7 @@ export const gift: GiftContent = {
   },
   gallery: {
     title: "Us",
-    words: ["My favorite place is beside you."],
+    words: ["I promise to choose you on the quiet days, not only on the big ones."],
     shots: [
       { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "" },
       { image: "/images/us-day.jpg", alt: "Photo of us", label: "" },
