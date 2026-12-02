@@ -285,19 +285,27 @@ svg.penguin {
 }
 
 .penguin-note .photo-frame.heart {
-  width: min(250px, 64vw, 38dvh);
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+  width: min(300px, 78vw, 52dvh);
+  padding: 10px;
+  background: linear-gradient(180deg, #2a241c 0%, #17130f 100%);
+  border: 1px solid rgba(198, 165, 107, 0.72);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 0 rgba(242, 235, 221, 0.08) inset,
+    0 22px 44px rgba(0, 0, 0, 0.42);
+  filter: none;
 }
 
 .penguin-note .photo-visual {
-  aspect-ratio: 4 / 5;
-  background: var(--fallback);
-  clip-path: url(#heart-portrait);
+  aspect-ratio: 3 / 4;
+  background: #0c0a08;
+  clip-path: none;
+  border-radius: 14px;
 }
 
 .penguin-note .photo-visual img {
-  object-fit: cover;
-  object-position: center 34%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .penguin-note .art-slot {
@@ -919,7 +927,8 @@ svg.penguin {
   }
 
   .penguin-note .photo-frame.heart {
-    width: min(180px, 42vw, 30dvh);
+    width: min(210px, 58vw, 40dvh);
+    padding: 8px;
   }
 
   .penguin-note h1 {
