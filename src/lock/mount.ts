@@ -50,8 +50,34 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     sky.append(mote);
   }
 
+  const room = document.createElement("div");
+  room.className = "lock-room";
+
+  const lamp = document.createElement("button");
+  lamp.type = "button";
+  lamp.className = "lamp";
+  lamp.setAttribute("aria-pressed", "false");
+  lamp.setAttribute("aria-label", "Pull the cord");
+  lamp.innerHTML = `
+    <span class="lamp-beam" aria-hidden="true"></span>
+    <span class="lamp-shade" aria-hidden="true"></span>
+    <span class="lamp-stem" aria-hidden="true"></span>
+    <span class="lamp-foot" aria-hidden="true"></span>
+    <span class="lamp-cord" aria-hidden="true"><span class="lamp-pull"></span></span>
+  `;
+
+  const lights = document.createElement("div");
+  lights.className = "lamp-lights";
+  lights.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 12; i += 1) {
+    const spark = document.createElement("span");
+    spark.className = "lamp-spark";
+    lights.append(spark);
+  }
+
   const panel = document.createElement("div");
   panel.className = "lock-panel";
+  panel.inert = true;
 
   const watch = document.createElement("div");
   watch.className = "lock-watch is-watch";
@@ -157,11 +183,38 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   dayField.append(dayLabel, dayInput);
   dayForm.append(dayField, dayError, dayButton);
   panel.append(title, form, dayForm);
-  screen.append(panel);
+  room.append(lamp, lights, panel);
+  screen.append(room);
   root.replaceChildren(screen);
 
   let pending = false;
   let leaving = false;
+  let lit = false;
+  const setLit = (next: boolean) => {
+    lit = next;
+    screen.classList.toggle("is-lit", lit);
+    lamp.setAttribute("aria-pressed", lit ? "true" : "false");
+    panel.inert = !lit;
+    lamp.classList.add("is-pulling");
+    window.setTimeout(() => lamp.classList.remove("is-pulling"), reducedMotion() ? 0 : 220);
+    if (!lit) {
+      input.blur();
+      dayInput.blur();
+      return;
+    }
+    window.setTimeout(() => {
+      if (lit) {
+        (dayForm.hidden ? input : dayInput).focus();
+      }
+    }, reducedMotion() ? 0 : 420);
+  };
+
+  lamp.addEventListener("click", () => {
+    if (leaving) {
+      return;
+    }
+    setLit(!lit);
+  });
 
   const fail = (message: string) => {
     showMood("mad");
@@ -303,5 +356,4 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     }
   });
 
-  window.setTimeout(() => input.focus(), 40);
 }

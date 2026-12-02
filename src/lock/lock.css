@@ -16,7 +16,7 @@
     max(22px, env(safe-area-inset-right))
     max(28px, env(safe-area-inset-bottom))
     max(22px, env(safe-area-inset-left));
-  overflow: auto;
+  overflow: hidden;
   color: var(--lock-ink);
   background: #090909;
   font-family: "Nunito", "Segoe UI", sans-serif;
@@ -49,16 +49,216 @@ html.is-locked body {
 .lock-mote:nth-child(6) { left: 64%; top: 78%; animation-delay: -3.2s; background: rgba(165, 141, 104, 0.35); }
 .lock-mote:nth-child(7) { left: 32%; top: 40%; width: 3px; height: 3px; animation-delay: -5s; }
 
-.lock-panel {
+.lock-room {
   position: relative;
-  width: min(100%, 24rem);
-  margin: auto;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.lamp {
+  position: absolute;
+  left: max(24px, 6vw);
+  top: 50%;
+  z-index: 2;
+  width: 140px;
+  height: 360px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateY(-54%);
+  cursor: pointer;
+}
+
+.lamp-beam {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  z-index: 0;
+  width: 340px;
+  height: 420px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(244, 214, 140, 0.62), rgba(214, 170, 80, 0.18) 46%, transparent 74%);
+  filter: blur(8px);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.lamp-shade,
+.lamp-stem,
+.lamp-foot,
+.lamp-cord {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+
+.lamp-shade {
+  top: 18px;
+  z-index: 2;
+  width: 112px;
+  height: 56px;
+  border-radius: 56px 56px 18px 18px;
+  background: radial-gradient(ellipse at 50% 28%, #2c2c2c, #0c0c0c 72%);
+  box-shadow: inset 0 -8px 0 #070707;
+  transform: translateX(-50%);
+}
+
+.lamp-shade::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 6px;
+  height: 8px;
+  border-radius: 0 0 10px 10px;
+  background: transparent;
+}
+
+.lamp-stem {
+  top: 70px;
+  z-index: 1;
+  width: 5px;
+  height: 230px;
+  background: linear-gradient(#1c1c1c, #0a0a0a);
+  transform: translateX(-50%);
+}
+
+.lamp-foot {
+  top: 292px;
+  z-index: 1;
+  width: 86px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0c0c0c;
+  transform: translateX(-50%);
+}
+
+.lamp-cord {
+  top: 70px;
+  left: calc(50% + 36px);
+  z-index: 3;
+  width: 28px;
+  height: 78px;
+  transform: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lamp-cord::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 1px;
+  height: 58px;
+  background: #6d624c;
+}
+
+.lamp-pull {
+  position: absolute;
+  left: 2px;
+  top: 54px;
+  width: 14px;
+  height: 22px;
+  border-radius: 8px;
+  background: linear-gradient(#f0d48a, #c6a56b);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.lamp.is-pulling .lamp-cord {
+  transform: translateY(18px);
+}
+
+.lamp:focus-visible {
+  outline: none;
+}
+
+.lamp:focus-visible .lamp-pull {
+  box-shadow: 0 0 0 3px rgba(198, 165, 107, 0.45);
+}
+
+.lamp-lights {
+  position: absolute;
+  left: 8%;
+  top: 16%;
+  z-index: 1;
+  width: min(48vw, 440px);
+  height: 64%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.lamp-spark {
+  position: absolute;
+  bottom: 8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f6e7b2;
+  box-shadow: 0 0 10px rgba(236, 198, 110, 0.85);
+  animation: spark-rise 7s linear infinite;
+  opacity: 0;
+}
+
+.lamp-spark:nth-child(1) { left: 18%; animation-delay: -0.4s; }
+.lamp-spark:nth-child(2) { left: 32%; animation-delay: -2.1s; width: 3px; height: 3px; }
+.lamp-spark:nth-child(3) { left: 46%; animation-delay: -3.4s; }
+.lamp-spark:nth-child(4) { left: 58%; animation-delay: -1.2s; width: 4px; height: 4px; }
+.lamp-spark:nth-child(5) { left: 70%; animation-delay: -4.6s; }
+.lamp-spark:nth-child(6) { left: 24%; animation-delay: -5.5s; width: 3px; height: 3px; }
+.lamp-spark:nth-child(7) { left: 40%; animation-delay: -6.2s; }
+.lamp-spark:nth-child(8) { left: 62%; animation-delay: -2.8s; }
+.lamp-spark:nth-child(9) { left: 76%; animation-delay: -0.8s; width: 3px; height: 3px; }
+.lamp-spark:nth-child(10) { left: 52%; animation-delay: -4s; }
+.lamp-spark:nth-child(11) { left: 14%; animation-delay: -3s; width: 4px; height: 4px; }
+.lamp-spark:nth-child(12) { left: 84%; animation-delay: -5s; }
+
+.lock.is-lit .lamp-beam,
+.lock.is-lit .lamp-lights {
+  opacity: 1;
+}
+
+.lock.is-lit .lamp-shade {
+  background: radial-gradient(ellipse at 50% 18%, #4a4336, #16130f 68%);
+  box-shadow:
+    inset 0 -10px 12px rgba(240, 206, 120, 0.35),
+    0 16px 36px rgba(214, 170, 80, 0.22);
+}
+
+.lock.is-lit .lamp-shade::after {
+  background: linear-gradient(#fff4c8, #e2b84a);
+  box-shadow: 0 12px 28px rgba(236, 190, 90, 0.75);
+}
+
+.lock.is-lit {
+  background:
+    radial-gradient(ellipse 46% 70% at 24% 48%, rgba(214, 170, 80, 0.16), transparent 70%),
+    #090909;
+}
+
+.lock-panel {
+  position: absolute;
+  right: max(28px, 7vw);
+  top: 50%;
+  z-index: 3;
+  width: min(24rem, calc(100% - 230px));
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 14px;
-  animation: lock-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-46%);
+  transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+}
+
+.lock.is-lit .lock-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
 }
 
 .lock-kicker {
@@ -300,6 +500,20 @@ html.is-locked body {
   }
 }
 
+@keyframes spark-rise {
+  0% {
+    transform: translateY(20px) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-240px) scale(1);
+    opacity: 0;
+  }
+}
+
 @keyframes lock-float {
   0%,
   100% {
@@ -339,13 +553,56 @@ html.is-locked body {
   }
 }
 
+@media (max-width: 640px) {
+  .lamp {
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+  }
+
+  .lock.is-lit .lamp-stem,
+  .lock.is-lit .lamp-foot {
+    opacity: 0;
+  }
+
+  .lock.is-lit .lamp {
+    top: 12px;
+    transform: translate(-50%, 0) scale(0.82);
+    transform-origin: top center;
+  }
+
+  .lamp-lights {
+    left: 10%;
+    top: 4%;
+    width: 80%;
+    height: 36%;
+  }
+
+  .lock-panel,
+  .lock.is-lit .lock-panel {
+    right: auto;
+    left: 50%;
+    top: 150px;
+    width: min(100% - 32px, 24rem);
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lock-panel,
   .lock-mote,
+  .lamp-spark,
   .lock-error:not(:empty),
   .lock.is-open,
   .lock.is-open .lock-panel {
     animation: none;
+  }
+
+  .lamp-cord,
+  .lamp-beam,
+  .lamp-lights,
+  .lock-panel {
+    transition: none;
   }
 
   .lock.is-open {
