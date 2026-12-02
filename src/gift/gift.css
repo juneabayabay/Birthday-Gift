@@ -686,11 +686,15 @@ svg.penguin {
   cursor: pointer;
 }
 
+.screen-family {
+  justify-content: flex-start;
+}
+
 .family {
-  width: min(100%, 920px);
+  width: min(100%, 520px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 16px);
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 .family .photo-visual {
@@ -702,9 +706,13 @@ svg.penguin {
   box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
 }
 
+.family .photo-frame:nth-child(2) .photo-visual {
+  aspect-ratio: 3 / 4;
+}
+
 .family .photo-visual img {
   object-fit: cover;
-  object-position: center center;
+  object-position: center 32%;
 }
 
 .mosaic,

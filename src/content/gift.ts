@@ -361,9 +361,9 @@ export const gift: GiftContent = {
     title: "Family",
     words: ["The people who love you."],
     shots: [
-      { image: "/images/family-couch.jpg", alt: "Photo of the family on the couch", label: "" },
-      { image: "/images/family-table.jpg", alt: "Photo of the family together", label: "" },
-      { image: "/images/family-three.jpg", alt: "Photo of the family at home", label: "" },
+      { image: "/images/family-01.jpg", alt: "The family together at dinner", label: "" },
+      { image: "/images/family-02.jpg", alt: "The family at home", label: "" },
+      { image: "/images/family-03.jpg", alt: "The family at a small celebration", label: "" },
     ],
     next: "Continue",
   },
