@@ -371,7 +371,7 @@ export const gift: GiftContent = {
   },
   her: {
     title: "You",
-    words: ["This is you."],
+    words: ["Your history."],
     shots: [
       { image: "/images/her-01.jpg", alt: "Her at the overlook", label: "" },
       { image: "/images/her-02.jpg", alt: "Her by the railing", label: "" },
