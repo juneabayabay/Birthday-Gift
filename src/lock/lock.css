@@ -1,11 +1,11 @@
 .lock {
-  --lock-ink: #e8e8e8;
-  --lock-muted: #9a9a9a;
-  --lock-rose: #c8c8c8;
-  --lock-rose-deep: #ffffff;
-  --lock-gold: #8d8d8d;
-  --lock-line: rgba(255, 255, 255, 0.16);
-  --lock-cream: #111111;
+  --lock-ink: #f2ebdd;
+  --lock-muted: #a58d68;
+  --lock-rose: #c6a56b;
+  --lock-rose-deep: #f2ebdd;
+  --lock-gold: #c6a56b;
+  --lock-line: #806744;
+  --lock-cream: #090909;
   position: fixed;
   inset: 0;
   z-index: 30;
@@ -18,13 +18,13 @@
     max(22px, env(safe-area-inset-left));
   overflow: auto;
   color: var(--lock-ink);
-  background: #111111;
+  background: #090909;
   font-family: "Nunito", "Segoe UI", sans-serif;
 }
 
 html.is-locked,
 html.is-locked body {
-  background: #111111;
+  background: #090909;
 }
 
 .lock-sky {
@@ -36,17 +36,17 @@ html.is-locked body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(196, 154, 110, 0.45);
+  background: rgba(198, 165, 107, 0.45);
   filter: blur(0.2px);
   animation: lock-float 9s ease-in-out infinite;
 }
 
 .lock-mote:nth-child(1) { left: 12%; top: 22%; animation-delay: 0s; }
 .lock-mote:nth-child(2) { left: 78%; top: 18%; width: 5px; height: 5px; animation-delay: -2s; }
-.lock-mote:nth-child(3) { left: 86%; top: 62%; animation-delay: -4.5s; background: rgba(196, 140, 146, 0.4); }
+.lock-mote:nth-child(3) { left: 86%; top: 62%; animation-delay: -4.5s; background: rgba(165, 141, 104, 0.4); }
 .lock-mote:nth-child(4) { left: 18%; top: 74%; width: 4px; height: 4px; animation-delay: -1.4s; }
 .lock-mote:nth-child(5) { left: 48%; top: 12%; width: 4px; height: 4px; animation-delay: -6s; }
-.lock-mote:nth-child(6) { left: 64%; top: 78%; animation-delay: -3.2s; background: rgba(196, 140, 146, 0.35); }
+.lock-mote:nth-child(6) { left: 64%; top: 78%; animation-delay: -3.2s; background: rgba(165, 141, 104, 0.35); }
 .lock-mote:nth-child(7) { left: 32%; top: 40%; width: 3px; height: 3px; animation-delay: -5s; }
 
 .lock-panel {
@@ -75,8 +75,8 @@ html.is-locked body {
   height: 104px;
   border-radius: 50%;
   overflow: hidden;
-  background: #f6ebe4;
-  box-shadow: 0 0 0 1px rgba(176, 142, 110, 0.35);
+  background: #17120f;
+  box-shadow: 0 0 0 1px #806744;
 }
 
 .lock-penguin {
@@ -89,11 +89,11 @@ html.is-locked body {
 }
 
 .lock-watch.is-mad {
-  box-shadow: 0 0 0 8px rgba(125, 68, 80, 0.16);
+  box-shadow: 0 0 0 8px rgba(128, 103, 68, 0.28);
 }
 
 .lock-watch.is-glad {
-  box-shadow: 0 0 0 10px rgba(196, 165, 116, 0.22);
+  box-shadow: 0 0 0 10px rgba(198, 165, 107, 0.28);
 }
 
 .lock h1 {
@@ -103,7 +103,7 @@ html.is-locked body {
   font-size: 1rem;
   line-height: 1.2;
   letter-spacing: 0.08em;
-  color: #d0d0d0;
+  color: #f2ebdd;
 }
 
 .lock-name {
@@ -153,7 +153,7 @@ html.is-locked body {
   border-radius: 999px;
   border: 1px solid var(--lock-line);
   background: transparent;
-  color: #f2f2f2;
+  color: #f2ebdd;
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -175,8 +175,8 @@ html.is-locked body {
 
 .lock-field input:focus {
   outline: none;
-  border-color: #8a8a8a;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  border-color: #c6a56b;
+  box-shadow: 0 0 0 3px rgba(198, 165, 107, 0.2);
 }
 
 .lock-reveal {
@@ -191,7 +191,7 @@ html.is-locked body {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #bdbdbd;
+  color: #a58d68;
   cursor: pointer;
 }
 
@@ -210,15 +210,15 @@ html.is-locked body {
 
 .lock-reveal:hover,
 .lock-reveal:focus-visible {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
+  color: #c6a56b;
+  background: #24201c;
   outline: none;
 }
 
 .lock-error {
   min-height: 1.45em;
   margin: 0;
-  color: #bdbdbd;
+  color: #a58d68;
   font-size: 0.92rem;
   font-weight: 600;
   line-height: 1.45;
@@ -236,8 +236,8 @@ html.is-locked body {
   height: 54px;
   border: 0;
   border-radius: 999px;
-  background: #2a2a2a;
-  color: #f2f2f2;
+  background: #c6a56b;
+  color: #17120f;
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -249,20 +249,20 @@ html.is-locked body {
 }
 
 .lock-open:hover {
-  background: #3a3a3a;
+  background: #a58d68;
   transform: translateY(-1px);
   box-shadow: none;
 }
 
 .lock-open:active {
   transform: translateY(1px) scale(0.99);
-  box-shadow: 0 6px 14px rgba(125, 68, 80, 0.16);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
 .lock-open:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.12);
+    0 0 0 3px rgba(198, 165, 107, 0.28);
 }
 
 .lock-open::after {

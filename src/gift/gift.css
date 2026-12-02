@@ -5,7 +5,21 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
+  --page: #090909;
+  --glow: #2c2418;
+  --card: #17120f;
+  --gold: #806744;
+  --ink: #f2ebdd;
+  --muted: #a58d68;
+  --accent: #c6a56b;
+  --accent-deep: #a58d68;
+  --accent-ink: #17120f;
+  --pink: #c6a56b;
+  --pink-soft: #24201c;
+  --fallback: #24201c;
+  --finale-ink: #f2ebdd;
+  --finale-bar: #806744;
 }
 
 html,
@@ -112,7 +126,10 @@ figcaption {
   letter-spacing: 0.01em;
 }
 
-.gift-card h1.pink,
+.gift-card h1.pink {
+  color: var(--ink);
+}
+
 .subtitle,
 .note-line,
 .hug-line,
@@ -159,7 +176,7 @@ figcaption {
   width: 42%;
   height: 7%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(176, 104, 132, 0.38), transparent 72%);
+  background: radial-gradient(ellipse, rgba(198, 165, 107, 0.28), transparent 72%);
   transform: translateX(-50%);
   animation: shadow-breathe 4s ease-in-out infinite;
   pointer-events: none;
@@ -268,12 +285,12 @@ svg.penguin {
 
 .penguin-note .photo-frame.heart {
   width: min(250px, 64vw, 38dvh);
-  filter: drop-shadow(0 18px 28px rgba(90, 36, 52, 0.18));
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
 }
 
 .penguin-note .photo-visual {
   aspect-ratio: 4 / 5;
-  background: #cfc6c2;
+  background: var(--fallback);
   clip-path: url(#heart-portrait);
 }
 
@@ -357,7 +374,7 @@ svg.penguin {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px rgba(163, 59, 52, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .pill-quiet {
@@ -393,7 +410,7 @@ svg.penguin {
 
 .pill-quiet:hover {
   background: var(--pink-soft);
-  filter: brightness(0.97);
+  filter: brightness(1.12);
 }
 
 .choice:hover,
@@ -468,7 +485,7 @@ svg.penguin {
 }
 
 .life-note {
-  background: rgba(255, 253, 251, 0.94);
+  background: var(--pink-soft);
   border: 1px solid var(--gold);
   border-radius: 18px;
   padding: 14px 16px 16px;
@@ -479,7 +496,7 @@ svg.penguin {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.15rem);
   font-weight: 700;
-  color: var(--pink);
+  color: var(--ink);
   line-height: 1.1;
 }
 
@@ -538,8 +555,8 @@ svg.penguin {
   justify-content: flex-start;
   background-color: var(--card);
   background-image:
-    linear-gradient(90deg, var(--pink-soft) 50%, transparent 50%),
-    linear-gradient(var(--pink-soft) 50%, transparent 50%);
+    linear-gradient(90deg, var(--card) 50%, transparent 50%),
+    linear-gradient(var(--card) 50%, transparent 50%);
   background-size: 28px 28px;
 }
 
@@ -550,7 +567,7 @@ svg.penguin {
   gap: clamp(16px, 3vw, 32px);
   align-items: center;
   text-align: left;
-  background: rgba(255, 253, 251, 0.92);
+  background: var(--pink-soft);
   border-radius: 18px;
   padding: clamp(12px, 2vw, 22px);
 }
@@ -656,7 +673,7 @@ svg.penguin {
   clip-path: none;
   border-radius: 26px;
   border: 1px solid var(--gold);
-  box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
 }
 
 .pair .photo-visual img {
@@ -684,7 +701,7 @@ svg.penguin {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(163, 59, 52, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   cursor: pointer;
 }
 
@@ -714,7 +731,7 @@ svg.penguin {
   clip-path: none;
   border-radius: 22px;
   border: 1px solid var(--gold);
-  box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
 }
 
 .childhood .photo-frame:nth-child(3) .photo-visual {
@@ -763,7 +780,7 @@ svg.penguin {
   clip-path: none;
   border-radius: 22px;
   border: 1px solid var(--gold);
-  box-shadow: 0 18px 40px rgba(42, 24, 34, 0.16);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
 }
 
 .family .photo-frame:nth-child(2) .photo-visual {
@@ -781,7 +798,7 @@ svg.penguin {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px 12px;
-  background: rgba(255, 253, 251, 0.92);
+  background: var(--pink-soft);
   border-radius: 18px;
   padding: 16px;
 }
@@ -860,7 +877,7 @@ svg.penguin {
   line-height: 0.9;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--pink);
+  color: var(--ink);
 }
 
 .visually-hidden {
