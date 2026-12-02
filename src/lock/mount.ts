@@ -66,6 +66,9 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     <span class="lamp-cord" aria-hidden="true"><span class="lamp-pull"></span></span>
   `;
 
+  const stage = document.createElement("div");
+  stage.className = "lamp-stage";
+
   const lights = document.createElement("div");
   lights.className = "lamp-lights";
   lights.setAttribute("aria-hidden", "true");
@@ -74,6 +77,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
     spark.className = "lamp-spark";
     lights.append(spark);
   }
+  stage.append(lamp, lights);
 
   const panel = document.createElement("div");
   panel.className = "lock-panel";
@@ -183,7 +187,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   dayField.append(dayLabel, dayInput);
   dayForm.append(dayField, dayError, dayButton);
   panel.append(title, form, dayForm);
-  room.append(lamp, lights, panel);
+  room.append(stage, panel);
   screen.append(room);
   root.replaceChildren(screen);
 
