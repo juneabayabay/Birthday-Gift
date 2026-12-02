@@ -6,7 +6,7 @@ export type PhotoSlot = {
   label: string;
 };
 
-export type GiftPage = "birthday" | "life" | "gallery" | "family" | "letter" | "hug" | "finale";
+export type GiftPage = "birthday" | "life" | "gallery" | "her" | "family" | "letter" | "hug" | "finale";
 
 export type PenguinChoice = {
   id: string;
@@ -98,6 +98,12 @@ export type GiftContent = {
     next: string;
   };
   gallery: {
+    title: string;
+    words: string[];
+    shots: PhotoSlot[];
+    next: string;
+  };
+  her: {
     title: string;
     words: string[];
     shots: PhotoSlot[];
@@ -199,7 +205,7 @@ export const gift: GiftContent = {
         verse: "",
         reference: "",
         closing: "",
-        pages: ["gallery"],
+        pages: ["gallery", "her"],
       },
       {
         id: "two",
@@ -354,6 +360,20 @@ export const gift: GiftContent = {
     shots: [
       { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "" },
       { image: "/images/us-day.jpg", alt: "Photo of us", label: "" },
+    ],
+    next: "Continue",
+  },
+  her: {
+    title: "You",
+    words: ["This is you."],
+    shots: [
+      { image: "/images/her-01.jpg", alt: "Her at the overlook", label: "" },
+      { image: "/images/her-02.jpg", alt: "Her by the railing", label: "" },
+      { image: "/images/her-03.jpg", alt: "A close photo of her", label: "" },
+      { image: "/images/her-04.jpg", alt: "Her in a red cap", label: "" },
+      { image: "/images/her-05.jpg", alt: "A portrait of her", label: "" },
+      { image: "/images/her-06.jpg", alt: "Her outside", label: "" },
+      { image: "/images/her-07.jpg", alt: "Her in a grey hoodie", label: "" },
     ],
     next: "Continue",
   },
