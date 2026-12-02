@@ -205,8 +205,8 @@ export const gift: GiftContent = {
           label: "",
         },
         lines: [
-          "I saved some pictures for you.",
-          "The first ones are ours. The next ones are only you.",
+          "I will listen when you are tired.",
+          "You do not have to pretend that you are okay.",
         ],
         verse: "",
         reference: "",
