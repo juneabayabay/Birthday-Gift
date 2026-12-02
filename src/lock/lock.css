@@ -54,7 +54,9 @@ html.is-locked body {
   display: flex;
   flex: 1;
   align-items: center;
+  align-items: safe center;
   justify-content: center;
+  justify-content: safe center;
   gap: clamp(28px, 4vw, 72px);
   width: min(760px, 100%);
   min-height: 0;
@@ -705,6 +707,18 @@ html.is-locked body {
 
   .lock-lead {
     font-size: 0.98rem;
+  }
+}
+
+@media (max-height: 430px) {
+  .lock {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .lock-room {
+    flex: 1 0 auto;
+    min-height: min-content;
   }
 }
 

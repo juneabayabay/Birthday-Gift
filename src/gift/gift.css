@@ -83,6 +83,7 @@ figcaption {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
   gap: clamp(8px, 2vw, 18px);
   text-align: center;
   overflow: auto;
@@ -446,6 +447,7 @@ svg.penguin {
 
 .screen-birthday {
   justify-content: center;
+  justify-content: safe center;
   gap: 12px;
 }
 
@@ -643,6 +645,7 @@ svg.penguin {
 .screen-childhood,
 .screen-family {
   justify-content: center;
+  justify-content: safe center;
   gap: 14px;
   background-image: none;
 }
@@ -964,6 +967,7 @@ svg.penguin {
 
   .screen-finale {
     justify-content: center;
+    justify-content: safe center;
   }
 
   .mosaic,
