@@ -325,12 +325,8 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice";
-        button.setAttribute("aria-label", choice.title || choice.alt);
+        button.setAttribute("aria-label", "Open this gift");
         button.append(penguinFigure(choice, content.portraits));
-        const name = document.createElement("span");
-        name.className = "choice-name";
-        name.textContent = choice.title;
-        button.append(name);
         button.addEventListener("click", () => go({ name: "note", choice }));
         row.append(button);
       }
