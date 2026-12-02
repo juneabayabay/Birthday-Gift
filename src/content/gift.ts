@@ -205,8 +205,8 @@ export const gift: GiftContent = {
           label: "",
         },
         lines: [
-          "You are the person I thank God for.",
-          "My heart is full when I am with you.",
+          "I saved some pictures for you.",
+          "The first ones are ours. The next ones are only you.",
         ],
         verse: "",
         reference: "",
@@ -222,8 +222,8 @@ export const gift: GiftContent = {
         title: "My prayer",
         photo: null,
         lines: [
-          "I pray this year is kind to your heart.",
-          "When the day feels heavy, I am with you.",
+          "I have a few prayers for this year.",
+          "They are small. I mean every one.",
         ],
         verse: "",
         reference: "",
@@ -239,7 +239,7 @@ export const gift: GiftContent = {
         title: "Children of God",
         photo: null,
         lines: [
-          "You are loved. That love does not end.",
+          "God loved you first.",
         ],
         verse: "See what great love the Father has given us. We are called children of God.",
         reference: "1 John 3:1",
@@ -271,8 +271,8 @@ export const gift: GiftContent = {
       {
         title: "Your best",
         lines: [
-          "I am praying for a gentle year.",
-          "I hope your heart is glad.",
+          "Do what you can today.",
+          "That is enough.",
         ],
         verse: "",
         reference: "",
@@ -281,17 +281,17 @@ export const gift: GiftContent = {
         title: "Hard days",
         lines: [
           "Some days will be heavy.",
-          "You do not carry them alone.",
-          "The Lord is your strength, and I am here.",
+          "You can stop and breathe.",
+          "You do not have to solve them all today.",
         ],
         verse: "",
         reference: "",
       },
       {
-        title: "How to live",
+        title: "Ordinary days",
         lines: [
-          "Take the day in front of you.",
-          "Hope, be kind, and walk with God.",
+          "Most days will be ordinary.",
+          "Live them with kindness, and keep God close.",
         ],
         verse: "",
         reference: "",
