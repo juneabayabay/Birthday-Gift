@@ -222,8 +222,8 @@ export const gift: GiftContent = {
         title: "My prayer",
         photo: null,
         lines: [
-          "I have a few prayers for this year.",
-          "They are small. I mean every one.",
+          "I am praying for your year.",
+          "For peace on the quiet days, and strength on the heavy ones.",
         ],
         verse: "",
         reference: "",
