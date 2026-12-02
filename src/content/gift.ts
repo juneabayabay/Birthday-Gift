@@ -256,42 +256,13 @@ export const gift: GiftContent = {
     mood: "party",
   },
   life: {
-    title: "For your life",
+    title: "Mga hiling ko",
     intro: "",
     notes: [
       {
-        title: "Wisdom",
+        title: "",
         lines: [
-          "You do not have to know every step.",
-          "Ask Him. He leads you with love.",
-        ],
-        verse: "Trust the Lord with all your heart.",
-        reference: "Proverbs 3:5",
-      },
-      {
-        title: "Your best",
-        lines: [
-          "Do what you can today.",
-          "That is enough.",
-        ],
-        verse: "",
-        reference: "",
-      },
-      {
-        title: "Hard days",
-        lines: [
-          "Some days will be heavy.",
-          "You can stop and breathe.",
-          "You do not have to solve them all today.",
-        ],
-        verse: "",
-        reference: "",
-      },
-      {
-        title: "Ordinary days",
-        lines: [
-          "Most days will be ordinary.",
-          "Live them with kindness, and keep God close.",
+          "Sana magkaroon ka ng umaga na sa iyo lang, walang kailangang magmadali at walang kailangang puntahan. Sana may lugar kang mapadaan na magpapahinto sa iyo: isang langit, isang kalye, isang mesa, isang lugar na bago. Sana may magandang balita na dumating sa isang ordinaryong linggo, yung tipong gagaan ang buong araw. At sana may lakas ka ng loob para sa isang oo na matagal mo nang hinahawakan, at masaya kang makita kung saan ka nito dadalhin.",
         ],
         verse: "",
         reference: "",

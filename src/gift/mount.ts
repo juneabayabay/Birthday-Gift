@@ -414,9 +414,11 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       for (const note of content.life.notes) {
         const block = document.createElement("section");
         block.className = "life-note";
-        const title = document.createElement("h2");
-        title.textContent = note.title;
-        block.append(title);
+        if (note.title) {
+          const title = document.createElement("h2");
+          title.textContent = note.title;
+          block.append(title);
+        }
         for (const text of note.lines) {
           const line = document.createElement("p");
           line.textContent = text;
