@@ -240,8 +240,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
   };
 
   const openTrail = (pages: GiftPage[]) => {
-    const ending = content.picker.ending.filter((page) => !pages.includes(page));
-    trail = [...pages, ...ending];
+    trail = pages;
     const first = trail[0];
     if (first) {
       go({ name: first });
@@ -334,6 +333,12 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         row.append(button);
       }
       card.append(row);
+      const letter = document.createElement("button");
+      letter.type = "button";
+      letter.className = "ending";
+      letter.textContent = content.picker.letterLabel;
+      letter.addEventListener("click", () => openTrail(content.picker.ending));
+      card.append(letter);
     }
 
     if (screen.name === "note") {

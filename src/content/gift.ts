@@ -73,6 +73,7 @@ export type GiftContent = {
   picker: {
     title: string;
     subtitle: string;
+    letterLabel: string;
     ending: GiftPage[];
     choices: PenguinChoice[];
   };
@@ -182,6 +183,7 @@ export const gift: GiftContent = {
   picker: {
     title: "Choose a penguin",
     subtitle: "",
+    letterLabel: "The letter",
     ending: ["letter", "hug", "finale"],
     choices: [
       {
