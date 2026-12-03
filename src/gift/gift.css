@@ -851,11 +851,6 @@ svg.penguin {
   line-height: 0.9;
 }
 
-.screen-childhood h1.script {
-  max-width: 10ch;
-  font-size: clamp(2.6rem, 6vw, 3.8rem);
-}
-
 .date {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
