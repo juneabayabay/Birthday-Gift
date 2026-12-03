@@ -878,13 +878,24 @@ svg.penguin {
   animation: tap-heart 0.9s ease-out forwards;
 }
 
-.screen-finale {
+.gift-card.screen-finale {
   background:
-    linear-gradient(var(--finale-bar), var(--finale-bar)) top / 100% 22px no-repeat,
-    linear-gradient(var(--finale-bar), var(--finale-bar)) bottom / 100% 22px no-repeat,
-    var(--card);
-  padding-top: 48px;
-  padding-bottom: 48px;
+    radial-gradient(ellipse 68% 52% at 50% 42%, #1a1a1a, transparent 70%),
+    var(--page);
+  padding-top: max(28px, env(safe-area-inset-top));
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.screen-finale .back {
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.screen-finale .back:hover,
+.screen-finale .back:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .screen-finale .finale-title {
@@ -922,8 +933,11 @@ svg.penguin {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
-  border-radius: 18px;
-  background: transparent;
+  border-radius: 22px;
+  background: #0c0c0c;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent),
+    0 28px 64px rgba(0, 0, 0, 0.55);
 }
 
 @media (max-height: 640px) {
