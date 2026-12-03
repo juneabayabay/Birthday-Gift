@@ -13,7 +13,6 @@ type Screen =
   | { name: "her" }
   | { name: "childhood" }
   | { name: "family" }
-  | { name: "question" }
   | { name: "hug" }
   | { name: "finale" };
 
@@ -241,8 +240,9 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
   };
 
   const openTrail = (pages: GiftPage[]) => {
-    trail = pages;
-    const first = pages[0];
+    const ending = content.picker.ending.filter((page) => !pages.includes(page));
+    trail = [...pages, ...ending];
+    const first = trail[0];
     if (first) {
       go({ name: first });
       return;
@@ -325,18 +325,15 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "choice";
-        button.setAttribute("aria-label", "Open this gift");
-        button.append(penguinFigure(choice, content.portraits));
+        button.setAttribute("aria-label", choice.title);
+        const name = document.createElement("span");
+        name.className = "choice-name";
+        name.textContent = choice.title;
+        button.append(penguinFigure(choice, content.portraits), name);
         button.addEventListener("click", () => go({ name: "note", choice }));
         row.append(button);
       }
       card.append(row);
-      const hug = document.createElement("button");
-      hug.type = "button";
-      hug.className = "ending";
-      hug.textContent = content.picker.hugLabel;
-      hug.addEventListener("click", () => openTrail(content.picker.ending));
-      card.append(hug);
     }
 
     if (screen.name === "note") {
@@ -381,30 +378,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       const stage = document.createElement("div");
       stage.className = "party-stage";
       stage.append(penguinView(content.portraits[content.birthday.mood], "Penguin", content.birthday.mood));
-      card.append(stage);
-      const wish = document.createElement("button");
-      wish.type = "button";
-      wish.className = "wish";
-      wish.textContent = content.birthday.wish;
-      wish.addEventListener("click", () => {
-        stage.classList.remove("is-wishing");
-        void stage.offsetWidth;
-        stage.classList.add("is-wishing");
-        if (!prefersReducedMotion()) {
-          for (let i = 0; i < 5; i += 1) {
-            const heart = document.createElement("span");
-            heart.className = "wish-heart";
-            heart.setAttribute("aria-hidden", "true");
-            heart.textContent = "♥";
-            heart.style.left = `${18 + i * 15}%`;
-            heart.style.animationDelay = `${i * 70}ms`;
-            stage.append(heart);
-            heart.addEventListener("animationend", () => heart.remove());
-          }
-        }
-        window.setTimeout(() => stage.classList.remove("is-wishing"), 720);
-      });
-      card.append(wish, clickMe(stepLabel("birthday"), () => step("birthday")));
+      card.append(stage, clickMe(stepLabel("birthday"), () => step("birthday")));
     }
 
     if (screen.name === "life") {
@@ -465,7 +439,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
       }
       const letter = document.createElement("div");
       letter.className = "letter-copy";
-      const title = heading(content.pageTitle, "pink");
+      const title = heading(content.letter.title, "pink");
       letter.append(title);
       for (const line of content.letter.lines) {
         const p = document.createElement("p");
@@ -533,19 +507,6 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
       card.append(words, grid, clickMe(stepLabel("family"), () => step("family")));
-    }
-
-    if (screen.name === "question") {
-      card.append(heading(content.question.title, "pink"));
-      const cluster = document.createElement("div");
-      cluster.className = "question-cluster";
-      content.question.shots.forEach((shot, index) => {
-        cluster.append(picture(shot, content.missingPhoto, index === 0 ? "heart main" : "heart"));
-      });
-      const date = document.createElement("p");
-      date.className = "date";
-      date.textContent = content.question.date;
-      card.append(cluster, date, clickMe(content.question.next, toMenu));
     }
 
     if (screen.name === "hug") {

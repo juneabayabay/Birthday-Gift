@@ -393,6 +393,9 @@ svg.penguin {
 }
 
 .choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   flex: 1 1 140px;
   max-width: 220px;
   padding: 8px;
@@ -560,8 +563,7 @@ svg.penguin {
 }
 
 .screen-letter,
-.screen-gallery,
-.screen-question {
+.screen-gallery {
   justify-content: flex-start;
   background-color: var(--card);
   background-image:
@@ -585,7 +587,7 @@ svg.penguin {
 .letter-copy {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 1.15rem;
 }
 
 .letter-copy h1 {
@@ -817,8 +819,7 @@ svg.penguin {
   object-position: center 32%;
 }
 
-.mosaic,
-.question-cluster {
+.mosaic {
   width: min(100%, 720px);
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -845,16 +846,6 @@ svg.penguin {
 .screen-childhood h1.script {
   max-width: 10ch;
   font-size: clamp(2.6rem, 6vw, 3.8rem);
-}
-
-.question-cluster {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-}
-
-.question-cluster .main {
-  grid-column: 1 / 3;
-  grid-row: 1 / 3;
 }
 
 .date {
@@ -979,8 +970,7 @@ svg.penguin {
     justify-content: safe center;
   }
 
-  .mosaic,
-  .question-cluster {
+  .mosaic {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -989,14 +979,9 @@ svg.penguin {
     text-align: left;
   }
 
-  .mosaic .photo-frame:nth-child(n),
-  .question-cluster .photo-frame:nth-child(n) {
+  .mosaic .photo-frame:nth-child(n) {
     grid-column: auto;
     grid-row: auto;
-  }
-
-  .question-cluster .photo-frame.main {
-    grid-column: 1 / -1;
   }
 
   .screen-letter,
@@ -1004,8 +989,7 @@ svg.penguin {
   .screen-her,
   .screen-childhood,
   .screen-family,
-  .screen-life,
-  .screen-question {
+  .screen-life {
     overflow: auto;
   }
 

@@ -73,14 +73,12 @@ export type GiftContent = {
   picker: {
     title: string;
     subtitle: string;
-    hugLabel: string;
     ending: GiftPage[];
     choices: PenguinChoice[];
   };
   noteNext: string;
   birthday: {
     title: string;
-    wish: string;
     next: string;
     mood: PenguinMood;
   };
@@ -91,6 +89,7 @@ export type GiftContent = {
     next: string;
   };
   letter: {
+    title: string;
     image: string;
     imageAlt: string;
     label: string;
@@ -118,12 +117,6 @@ export type GiftContent = {
   family: {
     title: string;
     words: string[];
-    shots: PhotoSlot[];
-    next: string;
-  };
-  question: {
-    title: string;
-    date: string;
     shots: PhotoSlot[];
     next: string;
   };
@@ -189,7 +182,6 @@ export const gift: GiftContent = {
   picker: {
     title: "Choose a penguin",
     subtitle: "",
-    hugLabel: "A hug",
     ending: ["letter", "hug", "finale"],
     choices: [
       {
@@ -251,12 +243,11 @@ export const gift: GiftContent = {
   noteNext: "Continue",
   birthday: {
     title: "Happy birthday",
-    wish: "Make a wish",
     next: "Continue",
     mood: "party",
   },
   life: {
-    title: "Mga hiling ko",
+    title: "My wish for you",
     intro: "",
     notes: [
       {
@@ -271,63 +262,29 @@ export const gift: GiftContent = {
     next: "Continue",
   },
   letter: {
+    title: "Happy 28th Birthday, my love",
     image: "",
     imageAlt: "Photo of her",
     label: "",
     lines: [
-      "Happy 28th Birthday, my love! ❤️",
-      "First of all, I want to thank God for your life. Thank You, Lord, for giving her another year to live, grow, and experience more of what life has to offer. Thank You for all the blessings, lessons, answered prayers, and even the challenges that helped shape her into the person she is today. And most especially, thank You for allowing our paths to cross.",
-      "You know, sometimes I still wonder how we ended up in each other's lives. Dumating tayo sa relationship na halos hindi rin natin alam kung bakit tayo nagkatagpo. We didn't really know what was waiting for us or where this journey would take us. We were just two people who somehow found their way into each other's lives.",
-      "But one thing I'll always remember is that it started with something I believe God placed in my heart. I followed what I believed was His direction, and somehow, it led me to you. I may not fully understand His purpose, but I'm thankful that I took that step and that we got to know each other.",
-      "As time goes by, I realize that not everything meaningful in life happens according to our plans. Sometimes, God brings people into our lives in unexpected ways, and we only understand their importance as time passes.",
-      "And look at us now. We've come this far, creating memories, learning about each other, and experiencing things that we probably never imagined when we first met.",
-      "Looking back, I'm thankful for all the memories we've shared. Not just the big moments, but even the simple ones. Our random conversations, nonsense jokes, kulitan, little tampuhans, and those times when we laughed at things that probably weren't even that funny. I appreciate even the moments when we didn't have anything special planned but still enjoyed each other's company.",
-      "I hope we never lose those little things. I hope that even when life gets busier and we have more responsibilities, we still find time to laugh, talk about our day, and enjoy each other's presence.",
-      "Of course, our relationship hasn't always been easy. We've had misunderstandings, arguments, and moments when we struggled to understand each other. There were times when emotions got in the way, when we both wanted to be heard, and when things became more difficult than they should have been.",
-      "I'm sure we've both had moments when we felt hurt, disappointed, or tired. But despite those moments, I'm thankful for the lessons we've learned along the way.",
-      "I don't want to remember our relationship only because of the happy memories. I also want to remember how we handled the difficult times and how those experiences taught us to become more patient and understanding. I know we're not perfect, and we still have a lot to learn about each other. But I hope we never stop making an effort to understand and love each other better.",
-      "And I want you to know how thankful I am for you.",
-      "Thank you for your patience, especially during the times when I wasn't easy to understand. Thank you for supporting me, believing in me, and being there even when things weren't going well. Thank you for listening to me, encouraging me, and reminding me that I don't have to face everything alone.",
-      "Most especially, thank you for always praying for me. I may not always say it, but knowing that you include me in your prayers means a lot. It's comforting to know that someone remembers my struggles, my dreams, and the things I'm going through when talking to God.",
-      "I hope you know that I also pray for you. I pray for your happiness, your health, your peace of mind, and everything you've been working and praying for. I may not always know what's going on in your mind or what you're dealing with, but I genuinely want the best for you.",
-      "Maybe I don't express my appreciation as much as I should. Sometimes I get caught up in my own thoughts and responsibilities, and I forget to tell you how much I value everything you do. But please know that I see your efforts, your patience, and all the little things you do for me. I don't take them for granted.",
-      "I also want to take this opportunity to say I'm sorry.",
-      "Patawad sa lahat ng mga nagawa ko, sa mga pagkakataong nasaktan kita, sa mga pagkukulang ko, at sa mga salitang hindi ko dapat nasabi. I'm sorry for the times when I failed to understand your feelings and when my actions didn't show the love and respect you deserve.",
-      "I'm sorry for the moments when you needed reassurance but I wasn't able to give it properly. For the times when you just wanted to be understood but I didn't listen enough. And for the times when I could have handled things better but allowed my emotions to get in the way.",
-      "I also want to say sorry kasi madalas akong busy and hindi ko nabibigay yung oras na deserve mo. There are times when I can't chat with you as much as I want, when I reply late, or when I can't visit you even though I really want to see you.",
-      "I'm sorry if there are moments when you feel like I don't have enough time for you. I hope you understand that just because I'm busy doesn't mean I love you any less or that I don't think about you. Kahit maraming ginagawa, naiisip pa rin kita. There are days when I wish I had more time so I could talk to you longer or spend more time with you.",
-      "But I also understand that being busy doesn't change the fact that you need my time and attention, too. I don't want you to always be the one adjusting or understanding my situation. I know that I also need to make an effort to balance my responsibilities and our relationship.",
-      "I know love isn't just about saying I love you. It's also about making time, showing effort, and making sure the other person feels remembered and valued. I may not always be available, but I don't want you to ever feel that you're not important to me. I want to do better and make sure that you feel my love through my actions, not just through my words.",
-      "I know that saying sorry doesn't change what has already happened. But I hope that through my actions, I can show you that I'm learning from my mistakes. I don't want to keep making the same promises without doing anything about them. I want to become better, not just through words but through the way I treat you every day.",
-      "I know I still have a lot to improve, and I hope we can continue helping each other grow. I want us to learn how to communicate better, understand each other's feelings, and handle difficult situations with more patience.",
-      "As we celebrate your birthday, I also look forward to everything we haven't experienced yet. Ang dami pa nating gustong gawin at puntahan. More memories to create, more food to try, more pictures to take, more random conversations, and more reasons to laugh together. Of course, there will probably be more challenges and misunderstandings along the way, but I hope we continue to face them with understanding and faith.",
-      "I know life won't always go according to our plans. We still have personal goals, responsibilities, financial matters, family concerns, and dreams that we want to achieve. There will be times when things get difficult and when we don't know what to do next.",
-      "But I hope that during those times, we don't forget to pray and trust God. I want us to keep Him at the center of our relationship, not only when we're facing problems but also when we're happy and everything is going well.",
-      "I hope we continue to remind each other to pray, to trust His timing, and to keep our faith even when we don't understand what's happening. I want us to grow individually and together, not just as partners but also as two people who want to become better through God's guidance.",
-      "Someday, I hope we'll look back at this chapter of our lives and remember the things we're praying for today. Yung mga dreams na pinag-uusapan pa lang natin, yung mga goals na gusto pa nating ma-achieve, and even the challenges that we're trying to overcome right now.",
-      "I want to experience those moments with you. I want to see you achieve your dreams and celebrate even your smallest victories. I want to see you become the person you've always wanted to be, and I hope I can be there to support you along the way.",
-      "And when things don't go according to plan, I hope you remember that you don't have to figure everything out immediately. It's okay to feel tired, to take a break, and to start again. I hope you never become too hard on yourself just because things aren't happening as quickly as you want them to.",
-      "I also hope you know that you can always talk to me about the things that bother you. You don't always have to pretend that everything is okay. If you're tired, sad, worried, or simply having a bad day, I hope you feel comfortable sharing those things with me. I may not always have the right words, but I want to listen and understand.",
-      "I don't know exactly what the future holds for us, and I know we still have a long way to go. But I want to keep learning, growing, and building something meaningful with you. I want a relationship where we can be ourselves, talk about anything, laugh at the simplest things, and support each other when life gets difficult.",
-      "I want us to enjoy the happy moments without forgetting to appreciate them, and to face the difficult moments without forgetting why we started.",
-      "And before this year ends, there's something I really want you to know.",
-      "I sincerely hope that I was able to make you happy this year. I hope our memories, conversations, and little moments together gave you reasons to smile and laugh. Hindi man naging perfect ang lahat, I hope you still felt loved and appreciated.",
-      "There may have been times when I could have done better or when I failed to make you feel special, but I hope you never doubt how thankful I am to have you in my life.",
-      "If I could go back and experience some of our memories again, I would. Even the silly moments, the random conversations, and the times when we were just figuring things out. Those little things may seem simple, but they're part of the memories I will always treasure.",
-      "And today, on your 28th birthday, I want you to remember how special your life is. I hope you continue to appreciate yourself and everything you've accomplished. Don't be too hard on yourself, especially when things don't go as planned. You still have so much ahead of you, and I know there are many beautiful things waiting for you.",
-      "I pray that God gives you good health, peace of mind, wisdom, and genuine happiness. May He guide your decisions, protect you wherever you go, and give you strength whenever life becomes difficult.",
-      "I also pray that the things you've been quietly asking Him for will come at the right time. And while waiting, I hope He gives you the patience to trust His plans and the strength to keep going.",
-      "Never stop dreaming, never stop growing, and never lose the things that make you who you are. Always take care of yourself, too. You don't have to be strong all the time, and you don't have to have everything figured out. Enjoy life, appreciate the little things, and give yourself time to rest.",
-      "And for us, I hope we continue to build a relationship that is genuine and centered on God. I hope we never stop communicating, understanding, forgiving, and supporting each other. I hope we can still be playful like two kids laughing at nonsense, while also being mature enough to face life's responsibilities together.",
-      "I look forward to the day when we can look back at everything we've experienced and realize how much we've grown. I hope we'll laugh about the things that used to make us worry, remember the prayers that were answered, and be thankful for the things God allowed us to experience.",
-      "Thank you for being part of my life. Thank you for your patience, support, understanding, and prayers. Thank you for all the love you've given me, even in ways you probably don't realize.",
-      "I'm grateful for you, and I'm grateful that God allowed our paths to meet.",
-      "Happy 28th Birthday, my love! ❤️",
-      "I hope this new chapter brings you more happiness, blessings, answered prayers, and opportunities to achieve the things you've been working for.",
-      "Here's to more memories, more laughter, more lessons, and more experiences together. We still have a lot ahead of us, and I hope we continue to face whatever comes our way with faith and understanding.",
-      "I love you, and I hope you enjoy your special day. Always remember that I'm thankful for you and that I'll continue praying for you and for us.",
-      "One day at a time, one prayer at a time, with God guiding us along the way.",
-      "Happy birthday, my love. I'm grateful for you, today and always. ❤️",
+      "Thank You, Lord, for another year of her life. For the blessings, the lessons, the answered prayers, and the challenges that shaped her. And for letting our paths cross.",
+      "Dumating tayo sa relationship na halos hindi rin natin alam kung bakit tayo nagkatagpo.",
+      "It started with something I believe God placed in my heart. I followed that, and it led me to you. I still do not understand the whole reason. I am thankful I took the step.",
+      "I am thankful for the ordinary days. The random conversations, the nonsense jokes, the kulitan, the little tampuhan, and the times we had nothing planned and still enjoyed each other. I hope we never lose those, even when life gets busier.",
+      "It has not always been easy. We misunderstood each other, argued, and both wanted to be heard. I am thankful for what those days taught us. We are not perfect, and I hope we keep learning how to be patient with each other.",
+      "Thank you for your patience when I was hard to understand. Thank you for supporting me, believing in me, listening, and reminding me I do not have to face everything alone.",
+      "Most of all, thank you for praying for me. It matters that you bring my struggles and my dreams to God.",
+      "I pray for you too. For your happiness, your health, your peace of mind, and the things you have been asking Him for.",
+      "Patawad sa lahat ng mga nagawa ko, sa mga pagkakataong nasaktan kita, sa mga pagkukulang ko, at sa mga salitang hindi ko dapat nasabi.",
+      "I am sorry for the times I did not listen well enough, and for the times I was too busy to give you the time you deserve. Being busy does not mean I love you less.",
+      "Kahit maraming ginagawa, naiisip pa rin kita.",
+      "I want you to feel that in the time I give, not only when I say I love you.",
+      "Ang dami pa nating gustong gawin at puntahan.",
+      "There is still more we want to do and see. More memories, more food to try, more pictures, more conversations, and more reasons to laugh. There will be harder days too. I hope we meet them with understanding and faith.",
+      "I want us to keep God at the center, not only when things are hard, but on the good days too. I want us to remind each other to pray and to trust His timing.",
+      "Yung mga dreams na pinag-uusapan pa lang natin, gusto kong maranasan natin ang mga iyon nang magkasama.",
+      "When things do not go as planned, you do not have to figure them out immediately. It is okay to be tired, to rest, and to start again. You can tell me when the day is heavy. I may not always have the right words. I still want to listen.",
+      "Thank you for being part of my life, and for the love you give even in ways you may not notice. I am grateful God let our paths meet. I love you. I will keep praying for you and for us, one day at a time, one prayer at a time.",
     ],
     next: "Continue",
   },
@@ -335,7 +292,7 @@ export const gift: GiftContent = {
     title: "Us",
     words: ["I promise to choose you on the quiet days, not only on the big ones."],
     shots: [
-      { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "" },
+      { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "At night." },
       { image: "/images/us-day.jpg", alt: "Photo of us", label: "" },
     ],
     next: "Continue",
@@ -344,13 +301,13 @@ export const gift: GiftContent = {
     title: "You",
     words: ["Your history."],
     shots: [
-      { image: "/images/her-01.jpg", alt: "Her at the overlook", label: "" },
-      { image: "/images/her-02.jpg", alt: "Her by the railing", label: "" },
+      { image: "/images/her-01.jpg", alt: "Her at the overlook", label: "At the overlook." },
+      { image: "/images/her-02.jpg", alt: "Her by the railing", label: "By the railing." },
       { image: "/images/her-03.jpg", alt: "A close photo of her", label: "" },
-      { image: "/images/her-04.jpg", alt: "Her in a red cap", label: "" },
+      { image: "/images/her-04.jpg", alt: "Her in a red cap", label: "The red cap." },
       { image: "/images/her-05.jpg", alt: "A portrait of her", label: "" },
       { image: "/images/her-06.jpg", alt: "Her outside", label: "" },
-      { image: "/images/her-07.jpg", alt: "Her in a grey hoodie", label: "" },
+      { image: "/images/her-07.jpg", alt: "Her in a grey hoodie", label: "The grey hoodie." },
     ],
     next: "Continue",
   },
@@ -358,12 +315,12 @@ export const gift: GiftContent = {
     title: "When you were small",
     words: ["Before I knew you."],
     shots: [
-      { image: "/images/childhood-01.jpg", alt: "Her as a little girl in a studio portrait", label: "" },
+      { image: "/images/childhood-01.jpg", alt: "Her as a little girl in a studio portrait", label: "A studio portrait." },
       { image: "/images/childhood-02.jpg", alt: "Her smiling as a child", label: "" },
-      { image: "/images/childhood-03.jpg", alt: "Her as a baby", label: "" },
-      { image: "/images/childhood-04.jpg", alt: "Her standing in sunglasses", label: "" },
+      { image: "/images/childhood-03.jpg", alt: "Her as a baby", label: "When you were a baby." },
+      { image: "/images/childhood-04.jpg", alt: "Her standing in sunglasses", label: "In sunglasses." },
       { image: "/images/childhood-05.jpg", alt: "Her as a young girl", label: "" },
-      { image: "/images/childhood-06.jpg", alt: "Her as a baby on a red blanket", label: "" },
+      { image: "/images/childhood-06.jpg", alt: "Her as a baby on a red blanket", label: "On the red blanket." },
     ],
     next: "Continue",
   },
@@ -371,24 +328,12 @@ export const gift: GiftContent = {
     title: "Family",
     words: ["The people who love you."],
     shots: [
-      { image: "/images/family-01.jpg", alt: "The family together at dinner", label: "" },
-      { image: "/images/family-02.jpg", alt: "The family at home", label: "" },
-      { image: "/images/family-03.jpg", alt: "The family at a small celebration", label: "" },
-      { image: "/images/family-three.jpg", alt: "The family sitting together on the couch", label: "" },
-      { image: "/images/family-couch.jpg", alt: "Her with the children on the couch", label: "" },
-      { image: "/images/family-table.jpg", alt: "The family around a birthday table", label: "" },
-    ],
-    next: "Continue",
-  },
-  question: {
-    title: "Will you be mine?",
-    date: "REPLACE_WITH_A_DATE",
-    shots: [
-      { image: "", alt: "Photo one", label: "" },
-      { image: "", alt: "Photo two", label: "" },
-      { image: "", alt: "Photo three", label: "" },
-      { image: "", alt: "Photo four", label: "" },
-      { image: "", alt: "Photo five", label: "" },
+      { image: "/images/family-01.jpg", alt: "The family together at dinner", label: "Dinner together." },
+      { image: "/images/family-02.jpg", alt: "The family at home", label: "At home." },
+      { image: "/images/family-03.jpg", alt: "The family at a small celebration", label: "A small celebration." },
+      { image: "/images/family-three.jpg", alt: "The family sitting together on the couch", label: "On the couch." },
+      { image: "/images/family-couch.jpg", alt: "Her with the children on the couch", label: "With the children." },
+      { image: "/images/family-table.jpg", alt: "The family around a birthday table", label: "Around the table." },
     ],
     next: "Continue",
   },
