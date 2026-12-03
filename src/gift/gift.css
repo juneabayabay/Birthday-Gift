@@ -703,6 +703,10 @@ svg.penguin {
   text-align: center;
 }
 
+.screen-her .gallery-words {
+  color: var(--ink);
+}
+
 .ending {
   min-height: 48px;
   margin-top: 8px;
