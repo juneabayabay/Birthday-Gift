@@ -294,7 +294,7 @@ export const gift: GiftContent = {
     title: "Us",
     words: ["I promise to choose you on the quiet days, not only on the big ones."],
     shots: [
-      { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "At night." },
+      { image: "/images/us-night.jpg", alt: "Photo of us at night", label: "" },
       { image: "/images/us-day.jpg", alt: "Photo of us", label: "" },
     ],
     next: "Continue",
