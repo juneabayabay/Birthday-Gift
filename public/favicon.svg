@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lock">
+  <rect width="32" height="32" rx="7" fill="#17120F"/>
+  <g transform="translate(16 17)">
+    <rect x="-7" y="-2.2" width="14" height="11" rx="2.2" fill="#C6A56B"/>
+    <path d="M-4.2 -2.2V-6.2a4.2 4.2 0 0 1 8.4 0v4" fill="none" stroke="#C6A56B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cy="2.4" r="1.35" fill="#17120F"/>
+  </g>
+</svg>
