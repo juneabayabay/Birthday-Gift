@@ -1,3 +1,4 @@
+import { mountMusic } from "./audio/music";
 import { gift } from "./content/gift";
 import "./gift/gift.css";
 import "./lock/lock.css";
@@ -16,6 +17,8 @@ function openGift(): void {
   sessionStorage.setItem(unlockKey, "1");
   mountGift(app!, gift);
 }
+
+mountMusic();
 
 if (sessionStorage.getItem(unlockKey) === "1") {
   openGift();

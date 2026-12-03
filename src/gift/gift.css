@@ -34,6 +34,54 @@ body {
   overflow: hidden;
 }
 
+.music-bar {
+  position: fixed;
+  z-index: 40;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(198, 165, 107, 0.72);
+  border-radius: 999px;
+  background: rgba(23, 18, 15, 0.92);
+}
+
+.music-toggle,
+.music-step {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.music-toggle {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+.music-step {
+  width: 40px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.music-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.music-toggle:focus-visible,
+.music-step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 body {
   margin: 0;
   background:
@@ -75,7 +123,7 @@ figcaption {
   border-radius: 0;
   box-shadow: none;
   padding:
-    max(28px, env(safe-area-inset-top))
+    max(76px, env(safe-area-inset-top))
     max(24px, env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom))
     max(24px, env(safe-area-inset-left));
@@ -1007,7 +1055,7 @@ svg.penguin {
 @media (max-width: 720px) {
   .gift-card {
     padding:
-      max(22px, env(safe-area-inset-top))
+      max(76px, env(safe-area-inset-top))
       max(16px, env(safe-area-inset-right))
       max(18px, env(safe-area-inset-bottom))
       max(16px, env(safe-area-inset-left));
