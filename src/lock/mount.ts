@@ -111,7 +111,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
   };
 
   const title = document.createElement("h1");
-  title.textContent = "Whisper the word";
+  title.textContent = "Enter the code";
 
   const form = document.createElement("form");
   form.className = "lock-form";
@@ -290,7 +290,7 @@ export function mountLock(root: HTMLElement, onUnlocked: () => void): void {
       if (response.ok && data?.ok === true) {
         showMood("glad");
         error.textContent = "";
-        title.textContent = "Whisper the word";
+        title.textContent = "Enter the code";
         form.hidden = true;
         dayForm.hidden = false;
         dayInput.focus();
