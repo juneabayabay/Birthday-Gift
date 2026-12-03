@@ -555,11 +555,13 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     if (screen.name === "finale") {
-      const title = heading(content.finale.lines.join("\n"), "finale-title");
-      card.append(title);
+      const stage = document.createElement("div");
+      stage.className = "finale-stage";
+      stage.append(heading(content.finale.lines.join("\n"), "finale-title"));
       if (content.finale.play) {
-        card.append(pairClip(content.finale.play, content.finale.playAlt));
+        stage.append(pairClip(content.finale.play, content.finale.playAlt));
       }
+      card.append(stage);
     }
 
     root.replaceChildren(clipDefs(), card);
