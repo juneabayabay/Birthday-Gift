@@ -132,6 +132,32 @@ function picture(slot: PhotoSlot, missing: string, className: string): HTMLEleme
   return frame;
 }
 
+function pairClip(src: string, alt: string): HTMLElement {
+  const slot = document.createElement("div");
+  slot.className = "pair-clip";
+  const video = document.createElement("video");
+  video.className = "pair-video";
+  video.muted = true;
+  video.playsInline = true;
+  video.loop = !prefersReducedMotion();
+  video.autoplay = !prefersReducedMotion();
+  video.setAttribute("aria-label", alt);
+  video.addEventListener("error", () => {
+    slot.remove();
+  });
+  video.src = src;
+  if (!prefersReducedMotion()) {
+    const start = () => {
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    };
+    video.addEventListener("canplay", start, { once: true });
+    start();
+  }
+  slot.append(video);
+  return slot;
+}
+
 function penguinView(
   src: string,
   alt: string,
@@ -425,6 +451,9 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     if (screen.name === "letter") {
+      if (content.letter.chase) {
+        card.append(pairClip(content.letter.chase, content.letter.chaseAlt));
+      }
       const layout = document.createElement("div");
       layout.className = "letter-layout";
       if (content.letter.image) {
@@ -531,6 +560,9 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     if (screen.name === "finale") {
       const title = heading(content.finale.lines.join("\n"), "finale-title");
       card.append(title);
+      if (content.finale.play) {
+        card.append(pairClip(content.finale.play, content.finale.playAlt));
+      }
     }
 
     root.replaceChildren(clipDefs(), card);

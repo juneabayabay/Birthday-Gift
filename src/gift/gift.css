@@ -899,6 +899,35 @@ svg.penguin {
   color: var(--ink);
 }
 
+.pair-clip {
+  width: min(560px, 88vw);
+}
+
+.screen-letter .pair-clip {
+  width: min(340px, 82vw);
+}
+
+.pair-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+  background: transparent;
+}
+
+@media (max-height: 640px) {
+  .screen-letter .pair-clip {
+    width: min(260px, 78vw);
+  }
+
+  .screen-finale .pair-clip {
+    width: min(420px, 86vw);
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
