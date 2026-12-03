@@ -474,15 +474,19 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
 
     if (screen.name === "her") {
       card.append(heading(content.her.title, "script"));
-      const words = document.createElement("p");
-      words.className = "gallery-words";
-      words.textContent = content.her.words.join("  ");
       const grid = document.createElement("div");
       grid.className = "her";
       for (const shot of content.her.shots) {
         grid.append(picture(shot, content.missingPhoto, "heart"));
       }
-      card.append(words, grid, clickMe(stepLabel("her"), () => step("her")));
+      const line = content.her.words.join("  ");
+      if (line) {
+        const words = document.createElement("p");
+        words.className = "gallery-words";
+        words.textContent = line;
+        card.append(words);
+      }
+      card.append(grid, clickMe(stepLabel("her"), () => step("her")));
     }
 
     if (screen.name === "childhood") {
