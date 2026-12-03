@@ -94,8 +94,6 @@ export type GiftContent = {
     image: string;
     imageAlt: string;
     label: string;
-    chase: string;
-    chaseAlt: string;
     lines: string[];
     next: string;
   };
@@ -271,8 +269,6 @@ export const gift: GiftContent = {
     image: "",
     imageAlt: "Photo of her",
     label: "",
-    chase: "/images/penguin-chase.mp4?v=2",
-    chaseAlt: "Two penguins chasing",
     lines: [
       "Thank You, Lord, for another year of her life. For the blessings, the lessons, the answered prayers, and the challenges that shaped her. And for letting our paths cross.",
       "Dumating tayo sa relationship na halos hindi rin natin alam kung bakit tayo nagkatagpo.",

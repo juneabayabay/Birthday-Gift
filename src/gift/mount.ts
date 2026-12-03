@@ -451,9 +451,6 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     if (screen.name === "letter") {
-      if (content.letter.chase) {
-        card.append(pairClip(content.letter.chase, content.letter.chaseAlt));
-      }
       const layout = document.createElement("div");
       layout.className = "letter-layout";
       if (content.letter.image) {
