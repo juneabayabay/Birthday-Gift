@@ -339,6 +339,7 @@ export function mountGift(root: HTMLElement, content: GiftContent): void {
     }
 
     if (screen.name === "note") {
+      card.classList.add(`note-${screen.choice.id}`);
       const note = document.createElement("div");
       note.className = "penguin-note";
       if (screen.choice.photo) {

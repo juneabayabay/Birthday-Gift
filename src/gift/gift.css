@@ -312,6 +312,10 @@ svg.penguin {
   width: min(180px, 40vw, 24dvh);
 }
 
+.screen-note.note-two .penguin-note .art-slot {
+  width: min(420px, 78vw, 46dvh);
+}
+
 .penguin-note h1 {
   font-size: clamp(1.9rem, 5vw, 2.8rem);
   margin-top: 2px;
@@ -924,6 +928,10 @@ svg.penguin {
   .penguin-note .photo-frame.heart {
     width: min(210px, 58vw, 40dvh);
     padding: 8px;
+  }
+
+  .screen-note.note-two .penguin-note .art-slot {
+    width: min(280px, 70vw, 36dvh);
   }
 
   .penguin-note h1 {
